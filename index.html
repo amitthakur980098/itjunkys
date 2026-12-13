@@ -448,6 +448,14 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 .hub a.tel span{width:36px;height:36px;border-radius:12px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center}
 .hub a.tel svg{width:18px;height:18px}
 .hub a.tel:hover{color:var(--blue)}
+.hub-links{margin-top:8px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.hub-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;font:800 15.5px var(--head);color:var(--blue);text-decoration:none}
+.hub-links a:hover{text-decoration:underline}
+.hub-links .hl-rev{color:var(--navy);font-weight:700;font-family:var(--body)}
+.hub-links .hl-rev b{font:900 16px var(--head)}
+.hub-links .star{width:18px;height:18px;fill:#F5A524;flex:none}
+.hl-note{font-size:13px;color:var(--slate);margin-top:-6px}
+
 .open{margin-top:22px;color:var(--slate);font-size:15.5px;display:flex;flex-wrap:wrap;gap:8px 20px}
 .open b{color:var(--navy)}
 .ph{display:inline-block;font-size:13.5px;background:#FFF7E6;color:#8A5A00;border:1px dashed #E8B04A;border-radius:8px;padding:2px 8px}
@@ -831,9 +839,9 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
       <p class="lede">Call or visit the hub nearest you. Let us know the device and the problem, and we’ll take it from there.</p>
     </div>
     <div class="hubs">
-      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Littlehampton Hub</h3><address>54 High St, Littlehampton BN17 5EA</address><a class="tel" href="tel:+441903726000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 726000</a></div>
-      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Rustington Hub</h3><address>150 The Street, Rustington BN16 3DA</address><a class="tel" href="tel:+441903730150"><span><svg class="i"><use href="#i-call"/></svg></span>01903 730150</a></div>
-      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Worthing Hub</h3><address>17 Goring Road, Worthing BN12 4AP</address><a class="tel" href="tel:+441903245000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 245000</a></div>
+      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Littlehampton Hub</h3><address>54 High St, Littlehampton BN17 5EA</address><a class="tel" href="tel:+441903726000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 726000</a><div class="hub-links"><a class="hl-dir" href="https://maps.google.com/?cid=14235950486878940725" target="_blank" rel="noopener">Get directions<span class="sr"> (opens Google Maps)</span></a><a class="hl-rev" href="https://maps.google.com/?cid=14235950486878940725" target="_blank" rel="noopener"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><b>4.8</b> on Google · 429 reviews<span class="sr"> (opens Google Maps)</span></a><small class="hl-note">Listed on Google as PC Garage</small></div></div>
+      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Rustington Hub</h3><address>150 The Street, Rustington BN16 3DA</address><a class="tel" href="tel:+441903730150"><span><svg class="i"><use href="#i-call"/></svg></span>01903 730150</a><div class="hub-links"><a class="hl-dir" href="https://maps.google.com/?cid=6477057387824376174" target="_blank" rel="noopener">Get directions<span class="sr"> (opens Google Maps)</span></a><a class="hl-rev" href="https://maps.google.com/?cid=6477057387824376174" target="_blank" rel="noopener"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><b>4.9</b> on Google · 529 reviews<span class="sr"> (opens Google Maps)</span></a><small class="hl-note">Listed on Google as Tekkys Mobile and Computers</small></div></div>
+      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Worthing Hub</h3><address>17 Goring Road, Worthing BN12 4AP</address><a class="tel" href="tel:+441903245000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 245000</a><div class="hub-links"><a class="hl-dir" href="https://www.google.com/maps/search/?api=1&query=17+Goring+Road+Worthing+BN12+4AP" target="_blank" rel="noopener">Get directions<span class="sr"> (opens Google Maps)</span></a></div></div>
     </div>
     <p class="open"><span><b>Open</b> Monday to Saturday, 9am to 8pm</span><span><b>WhatsApp</b> <a href="https://wa.me/447908470392" target="_blank" rel="noopener">07908 470392</a></span><span><b>Email</b> <a href="mailto:support@itjunkys.com">support@itjunkys.com</a></span></p>
     <div class="contact-social" data-social-wrap><b>Follow us</b><div class="social" data-social></div></div>

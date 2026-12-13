@@ -94,6 +94,7 @@
     if (/^tel:/i.test(h)) window.itjTrack('click_call', { phone_number: h.slice(4), link_location: where });
     else if (/wa\.me\//i.test(h)) window.itjTrack('click_whatsapp', { link_location: where });
     else if (/^mailto:/i.test(h)) window.itjTrack('click_email', { link_location: where });
+    else if (/google\.com\/maps|maps\.google\.com/i.test(h)) window.itjTrack(a.classList.contains('hl-rev') ? 'click_reviews' : 'click_directions', { link_location: where, hub: (a.closest('.hub') && a.closest('.hub').querySelector('h3').textContent.trim()) || '' });
   }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
