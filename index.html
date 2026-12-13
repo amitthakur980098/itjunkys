@@ -6,9 +6,12 @@
 <title>IT Junkys | Technology Support &amp; IT Services</title>
 <meta name="claude:search" content="Homepage for IT Junkys, a technology support and IT services business. Visitors pick a category and fill in a four-step repair request for their device and issues, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
 <meta name="description" content="IT Junkys helps with phone repairs, laptops, Wi-Fi, printers and office technology. Tell us what's wrong and we'll point you to the right next step.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:200 1000;font-stretch:100%;font-display:swap;src:url(/fonts/nunito-sans-latin.woff2) format("woff2")}
+</style>
 <style>
 :root{
   --blue:#3B5DFF; --blue-d:#2944E0; --blue-t:#EEF1FF;
@@ -200,6 +203,13 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .rf-done .tels a small{font:600 13px var(--body);color:var(--slate)}
 .rf-done .tels a:hover{border-color:var(--blue)}
 .rf-done pre{white-space:pre-wrap;background:var(--ice);border:1px solid var(--line);border-radius:14px;padding:16px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--navy);margin:16px 0 0;max-height:280px;overflow:auto}
+/* privacy */
+.rf-priv{margin-top:22px;background:var(--ice);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;color:var(--slate)}
+.rf-priv b{color:var(--navy)}
+.legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:13.5px;line-height:1.5;color:#94A3B8}
+.legal a{color:#CBD5E1}
+.legal a:hover{color:#fff}
+.legal .ph{background:rgba(255,193,7,.12);color:#FCD34D;border-color:rgba(252,211,77,.5)}
 /* social */
 .social{display:flex;flex-wrap:wrap;gap:10px}
 .social a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;text-decoration:none;font:700 15px var(--body);transition:background .2s,border-color .2s}
@@ -400,7 +410,7 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
     </div>
     <figure class="hero-fig">
       <div class="fallback" aria-hidden="true"><svg class="i"><use href="#i-tool"/></svg></div>
-      <img src="https://images.unsplash.com/photo-1576613109753-27804de2cba8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+      <img src="/images/hero.jpg"
            alt="A technician working on the open circuit board of a device with precision tools on a repair bench"
            width="1400" height="1225" fetchpriority="high"
            onerror="this.remove()">
@@ -483,9 +493,9 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
   <a class="band rsp" href="https://www.reshapio.com/" target="_blank" rel="noopener noreferrer">
     <span class="mark" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg></span>
     <div>
-      <p class="kick">From our partner Reshapio</p>
+      <p class="kick">AI &amp; automation from Reshapio</p>
       <h2>Make room for better ways of working.</h2>
-      <p>Reshapio builds AI assistants and automation that help small businesses cut down repetitive work, while you stay in control of how your business runs.</p>
+      <p>Reshapio builds AI assistants and automation that help small businesses cut down repetitive work, while you stay in control of how your business runs. Reshapio is a separate business with its own website and privacy notice.</p>
     </div>
     <span class="go">Visit Reshapio <svg class="i"><use href="#i-arrow"/></svg><span class="sr"> (opens in a new tab)</span></span>
   </a>
@@ -565,6 +575,7 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
     </div>
     <p class="open"><span><b>Open</b> Monday to Saturday</span><span class="ph">Placeholder: add opening hours, email and WhatsApp</span></p>
     <div class="contact-social" data-social-wrap><b>Follow us</b><div class="social" data-social></div></div>
+    <p class="open" style="margin-top:14px">When you contact us, we handle your details as described in our <a href="/privacy">privacy notice</a>.</p>
   </div>
 </section>
 
@@ -600,12 +611,19 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
           <li><a href="#finder">Repair request</a></li>
           <li><a href="#requests">Common support requests</a></li>
           <li><a href="#contact">Our hubs &amp; contact</a></li>
+          <li><a href="/privacy">Privacy notice</a></li>
         </ul>
       </details>
     </div>
     <div class="foot-bot">
       <span>© <span id="yr">2026</span> IT Junkys. Technology Support &amp; IT Services.</span>
       <a class="totop" href="#top">Back to top <svg class="i"><use href="#i-up"/></svg></a>
+      <div class="legal">
+        <a href="/privacy">Privacy notice</a>
+        <a href="/privacy#cookies">Cookies</a>
+        <a href="/privacy#your-rights">Your data rights</a>
+        <span class="ph">Placeholder: “IT Junkys is a trading name of [registered business name], company no. [number], registered office [address]. ICO registration [number].”</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -764,11 +782,13 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
           <div class="chips">${CONTACT.map(c => `<label class="chip"><input type="radio" name="contact" value="${esc(c)}"><span>${esc(c)}</span></label>`).join('')}</div>
           <p class="rf-err" id="${k}-contact-err"></p>
         </fieldset>
+        <p class="rf-priv"><b>How we use your details.</b> We use them to respond to this repair request and to carry out any repair you book. We won’t send you marketing unless you’ve agreed to it. See our <a href="/privacy">privacy notice</a> for how long we keep them and your rights.</p>
       </div>
 
       <div class="rf-step" data-s="4" hidden>
         <h3 tabindex="-1">Review your request</h3><p class="sub">Check everything looks right. You can edit any section.</p>
         <div class="rf-rv" data-review></div>
+        <p class="rf-priv"><b>Your privacy:</b> this form doesn’t send or store anything yet. Your answers stay in this browser tab and are cleared when you close it. Read our <a href="/privacy">privacy notice</a>.</p>
       </div>
 
       <div class="rf-actions">
