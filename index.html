@@ -264,9 +264,25 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 .apply .sub{color:var(--slate);font-size:15.5px;margin-bottom:18px}
 .apply .rf-grid{gap:14px 16px}
 .apply .rf-f{margin:14px 0 0}
-.apply .sent{display:none}
-.apply.ready .fields{display:none}
-.apply.ready .sent{display:block}
+.apply .sent,.apply .done{display:none;outline:none}
+.apply.ready .fields,.apply.sentok .fields{display:none}
+.apply.ready .sent,.apply.sentok .done{display:block}
+.cv-hint{margin:-4px 0 10px;font-size:14px;color:var(--slate)}
+.cv-drop{position:relative;display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 10px;border:2px dashed #C9D3FF;border-radius:var(--r-sm);background:var(--ice);cursor:pointer}
+.cv-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.cv-drop:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t)}
+.cv-drop.has{border-style:solid;border-color:var(--blue);background:var(--blue-t)}
+.cv-drop[aria-invalid=true],.cv-drop:has(input[aria-invalid=true]){border-color:#DC2626}
+.cv-btn{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font:800 14.5px var(--head);color:var(--navy)}
+.cv-name{font:600 15px var(--body);color:var(--slate);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cv-drop.has .cv-name{color:var(--navy)}
+.ap-status:empty{display:none}
+.rf-panel .ap-status{margin-top:16px}
+.ap-status{margin-top:14px;border-radius:var(--r-sm);padding:12px 14px;font-size:15px;line-height:1.5;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;outline:none}
+.ap-status a{color:inherit;font-weight:800}
+.apply .ok-msg{display:flex;gap:12px;align-items:flex-start;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:var(--r-sm);padding:16px;font-size:16px;line-height:1.5;margin:6px 0 0}
+.apply .ok-msg svg.i{flex:none;width:24px;height:24px;stroke-width:3}
+.apply [disabled]{opacity:.65;cursor:progress}
 .apply .mailbox{font:800 18px var(--head);overflow-wrap:anywhere}
 .ack{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;line-height:1.45;cursor:pointer}
 .ack input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
@@ -752,7 +768,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
     <form method="dialog" novalidate id="applyForm">
       <div class="hd"><h3 id="applyH">Apply</h3><button type="button" class="x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
       <div class="fields">
-        <p class="sub">Fill in your details and we’ll open an email to us with your application ready to send. Attach your CV to that email before you send it.</p>
+        <p class="sub">Fill in your details and attach your CV. All fields are required unless marked optional.</p>
         <div class="rf-grid">
           <div><label class="rf-lbl" for="ap-name">Full name</label><input class="rf-in" id="ap-name" autocomplete="name" aria-describedby="ap-name-err"><p class="rf-err" id="ap-name-err"></p></div>
           <div><label class="rf-lbl" for="ap-email">Email</label><input class="rf-in" id="ap-email" type="email" autocomplete="email" aria-describedby="ap-email-err"><p class="rf-err" id="ap-email-err"></p></div>
@@ -760,17 +776,25 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
           <div><label class="rf-lbl" for="ap-link">LinkedIn or portfolio<small>Optional</small></label><input class="rf-in" id="ap-link" type="url" placeholder="https://"></div>
         </div>
         <div class="rf-f"><label class="rf-lbl" for="ap-note">Why you’d be great for this role</label><textarea class="rf-in" id="ap-note" aria-describedby="ap-note-err"></textarea><p class="rf-err" id="ap-note-err"></p></div>
+        <div class="rf-f"><label class="rf-lbl" for="ap-cv">Your CV</label>
+          <p class="cv-hint" id="ap-cv-hint">PDF or Word document (.pdf, .doc, .docx), up to 3 MB.</p>
+          <label class="cv-drop" for="ap-cv"><input type="file" id="ap-cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="ap-cv-hint ap-cv-err"><span class="cv-btn">Choose file</span><span class="cv-name" id="ap-cv-name">No file chosen</span></label>
+          <p class="rf-err" id="ap-cv-err"></p></div>
         <p class="rf-priv">We use your application only to assess you for this role. See our <a href="/privacy#job-applicants">privacy notice</a> for how long we keep it and your rights.</p>
         <label class="ack"><input type="checkbox" id="ap-ack" aria-describedby="ap-ack-err"><span>I’ve read the <a href="/privacy#job-applicants" target="_blank" rel="noopener">privacy notice</a> and understand how IT Junkys will use my application.</span></label>
         <p class="rf-err" id="ap-ack-err"></p>
-        <div class="rf-actions"><button type="button" class="btn btn-o" data-close>Cancel</button><span class="grow"></span><button type="submit" class="btn btn-p">Create my application email <svg class="i"><use href="#i-arrow"/></svg></button></div>
+        <div class="rf-actions"><button type="button" class="btn btn-o" data-close>Cancel</button><span class="grow"></span><button type="submit" class="btn btn-p" id="apSend">Send application <svg class="i"><use href="#i-arrow"/></svg></button></div>
+        <div class="ap-status" id="apStatus" role="status" aria-live="polite" tabindex="-1"></div>
       </div>
-      <div class="sent" aria-live="polite">
-        <p class="sub">Your email app should now be open with your application filled in. <b>Remember to attach your CV, then press send.</b> Nothing has been sent yet.</p>
-        <p class="sub">If no email opened, send your CV and the details below to:</p>
+      <div class="done" tabindex="-1">
+        <p class="ok-msg"><svg class="i"><use href="#i-check"/></svg><span><b>Thanks, your application has been sent.</b> We’ll read it and get back to you by email.</span></p>
+        <div class="rf-actions"><span class="grow"></span><button type="button" class="btn btn-p" data-close>Done</button></div>
+      </div>
+      <div class="sent" tabindex="-1">
+        <p class="sub"><b>We can’t take applications through the website just yet, so nothing has been sent.</b> Please email your CV and the details below to:</p>
         <p class="mailbox" data-mailbox></p>
         <pre class="rf-priv" data-body style="white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--navy)"></pre>
-        <div class="rf-actions"><button type="button" class="btn btn-o" data-copy>Copy application</button><span class="grow"></span><button type="button" class="btn btn-p" data-close>Done</button></div>
+        <div class="rf-actions"><button type="button" class="btn btn-o" data-copy>Copy application</button><span class="grow"></span><a class="btn btn-p" data-mailto href="#">Open email <svg class="i"><use href="#i-arrow"/></svg></a></div>
       </div>
     </form>
   </dialog>
@@ -1007,7 +1031,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
       <div class="rf-step" data-s="4" hidden>
         <h3 tabindex="-1">Review your request</h3><p class="sub">Check everything looks right. You can edit any section.</p>
         <div class="rf-rv" data-review></div>
-        <p class="rf-priv"><b>Your privacy:</b> this form doesn’t send or store anything yet. Your answers stay in this browser tab and are cleared when you close it. Read our <a href="/privacy">privacy notice</a>.</p>
+        <p class="rf-priv"><b>Your privacy:</b> when you submit, we receive your request by email and use it only to deal with your repair. Read our <a href="/privacy">privacy notice</a>.</p>
       </div>
 
       <div class="rf-actions">
@@ -1015,6 +1039,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
         <span class="grow"></span>
         <button type="submit" class="btn btn-p" data-next>Continue <svg class="i"><use href="#i-arrow"/></svg></button>
       </div>
+      <div class="ap-status" data-senderr role="status" aria-live="polite" tabindex="-1"></div>
     </form>
     <div class="rf-done" data-done hidden></div>
   </div>`;
@@ -1180,23 +1205,46 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
       if (n === 'issue' && read(p).issues.length) live.textContent = `${read(p).issues.length} issue${read(p).issues.length > 1 ? 's' : ''} selected.`;
     });
     fm.addEventListener('input', e => { if (e.target.name === 'other') renderBreak(p); if (p.dataset.tried === p.dataset.step) validate(p, +p.dataset.step, true); });
-    fm.addEventListener('submit', e => {
+    fm.addEventListener('submit', async e => {
       e.preventDefault();
       const n = +p.dataset.step;
       if (!validate(p, n)) { p.dataset.tried = n; live.textContent = 'Please fix the highlighted fields.'; return; }
       if (n < 4) return show(p, n + 1);
-      // Submit: front-end only, nothing is sent
       for (let s = 1; s <= 3; s++) if (!validate(p, s)) return show(p, s);
-      const s = read(p), d = p.querySelector('[data-done]');
-      d.innerHTML = `<div class="tick"><svg class="i"><use href="#i-check"/></svg></div>
-        <h3 tabindex="-1">Thanks, ${esc(s.name.split(' ')[0])}. Your request is ready.</h3>
+      if (p.dataset.busy) return;
+      const s = read(p), d = p.querySelector('[data-done]'), btn = p.querySelector('[data-next]'), errBox = p.querySelector('[data-senderr]');
+      const btnHTML = btn.innerHTML;
+      p.dataset.busy = '1'; btn.disabled = true; btn.textContent = 'Sending…'; errBox.textContent = '';
+      let result = 'error';
+      try {
+        const res = await fetch('/api/repair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+          category: FLOWS[s.k].name, name: s.name, email: s.email, phone: s.phone, contact: s.contact, summary: summaryText(s), website: '' }) });
+        let data = {}; try { data = await res.json(); } catch (_) {}
+        result = res.ok && data.ok === true ? 'sent' : data.error === 'not_configured' ? 'offline' : 'error';
+      } catch (_) { result = 'error'; }
+      delete p.dataset.busy; btn.disabled = false; btn.innerHTML = btnHTML;
+      if (result === 'error') {
+        errBox.innerHTML = '<b>Sorry, your request wasn’t sent.</b> Your answers are still here. Please try again in a moment, or call your nearest hub: ' + HUBS.map(h => `<a href="tel:${h.tel}">${esc(h.show)}</a> (${esc(h.name)})`).join(', ') + '.';
+        errBox.focus(); live.textContent = 'Your request was not sent. Please try again.';
+        return;
+      }
+      const first = esc(s.name.split(' ')[0]);
+      d.innerHTML = result === 'sent'
+        ? `<div class="tick"><svg class="i"><use href="#i-check"/></svg></div>
+        <h3 tabindex="-1">Thanks, ${first}. Your request has been sent.</h3>
+        <p>We’ll be in touch by ${esc((s.contact || 'phone').toLowerCase())} to talk through your ${esc(FLOWS[s.k].noun)} and give you a quote. If it’s urgent, call your nearest hub.</p>
+        <div class="tels">${HUBS.map(h => `<a href="tel:${h.tel}"><small>${esc(h.name)} Hub</small>${esc(h.show)}</a>`).join('')}</div>
+        <pre data-sum>${esc(summaryText(s))}</pre>
+        <div class="rf-actions"><button type="button" class="btn btn-o" data-copy>Copy summary</button><span class="grow"></span><button type="button" class="btn btn-p" data-new>Start a new request</button></div>`
+        : `<div class="tick"><svg class="i"><use href="#i-check"/></svg></div>
+        <h3 tabindex="-1">Thanks, ${first}. Your request is ready.</h3>
         <p>Here’s a summary of your ${esc(FLOWS[s.k].noun)} and the ${s.issues.length} issue${s.issues.length > 1 ? 's' : ''} you selected.</p>
         <p class="warn"><b>Your request hasn’t been sent yet.</b> Online booking isn’t connected on this website. To book in, call your nearest hub or message us, and share the summary below.</p>
         <div class="tels">${HUBS.map(h => `<a href="tel:${h.tel}"><small>${esc(h.name)} Hub</small>${esc(h.show)}</a>`).join('')}</div>
         <pre data-sum>${esc(summaryText(s))}</pre>
         <div class="rf-actions"><button type="button" class="btn btn-o" data-copy>Copy summary</button><span class="grow"></span><button type="button" class="btn btn-p" data-new>Start a new request</button></div>`;
       fm.hidden = true; p.querySelector('.rf-stepper').hidden = true; d.hidden = false;
-      live.textContent = 'Request summary ready. It has not been sent. Call your nearest hub to book.';
+      live.textContent = result === 'sent' ? 'Your request has been sent.' : 'Request summary ready. It has not been sent. Call your nearest hub to book.';
       d.querySelector('h3').focus({preventScroll:true});
       p.scrollIntoView({block:'start', behavior: reduce() ? 'auto' : 'smooth'});
     });
@@ -1214,7 +1262,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
         return;
       }
       if (e.target.closest('[data-new]')) {
-        fm.reset(); fillBrands(p); p.dataset.max = 1;
+        fm.reset(); fillBrands(p); p.dataset.max = 1; p.querySelector('[data-senderr]').textContent = '';
         p.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
         p.querySelectorAll('.rf-err').forEach(x => x.textContent = '');
         fm.hidden = false; p.querySelector('.rf-stepper').hidden = false; p.querySelector('[data-done]').hidden = true;
@@ -1305,7 +1353,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
     const b = e.target.closest('[data-apply]'); if (!b) return;
     job = JOBS.find(j => j.id === b.dataset.apply); opener = b;
     $('#applyH').textContent = 'Apply: ' + job.title;
-    dlg.classList.remove('ready');
+    dlg.classList.remove('ready', 'sentok'); apStatus.textContent = '';
     dlg.showModal(); $('#ap-name').focus();
   });
   dlg.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === dlg) dlg.close(); });
@@ -1313,8 +1361,27 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   af.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') apErr(e.target.id, ''); });
   af.addEventListener('change', e => { if (e.target.id === 'ap-ack' && e.target.checked) apErr('ap-ack', ''); });
   const apErr = (id, msg) => { $('#' + id + '-err').textContent = msg; $('#' + id).setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
-  af.addEventListener('submit', e => {
+  const cvIn = $('#ap-cv'), cvName = $('#ap-cv-name'), CV_MAX = 3 * 1024 * 1024, CV_EXT = /\.(pdf|docx?)$/i;
+  const apSend = $('#apSend'), apStatus = $('#apStatus'), apSendHTML = apSend.innerHTML;
+  const cvCheck = () => {
+    const f = cvIn.files[0];
+    if (!f) return 'Please attach your CV.';
+    if (!CV_EXT.test(f.name)) return 'Please attach a PDF or Word document (.pdf, .doc or .docx).';
+    if (f.size > CV_MAX) return 'Your CV is larger than 3 MB. Please attach a smaller file.';
+    return '';
+  };
+  cvIn.addEventListener('change', () => {
+    const f = cvIn.files[0];
+    cvName.textContent = f ? `${f.name} (${f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB'})` : 'No file chosen';
+    cvIn.closest('.cv-drop').classList.toggle('has', !!f);
+    apErr('ap-cv', f ? cvCheck() : '');
+  });
+  const toB64 = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(file); });
+  let apBusy = false;
+  dlg.addEventListener('close', () => { if (dlg.classList.contains('sentok')) { af.reset(); cvIn.dispatchEvent(new Event('change')); } });
+  af.addEventListener('submit', async e => {
     e.preventDefault();
+    if (apBusy) return;
     const v = id => $('#' + id).value.trim();
     const digits = v('ap-phone').replace(/\D/g, '');
     const ok = [
@@ -1322,16 +1389,36 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
       apErr('ap-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('ap-email')) ? '' : 'Enter a valid email address.'),
       apErr('ap-phone', digits.length >= 10 && digits.length <= 15 ? '' : 'Enter a valid phone number.'),
       apErr('ap-note', v('ap-note').length >= 20 ? '' : 'Tell us a little about why you’d suit the role (a sentence or two).'),
+      apErr('ap-cv', cvCheck()),
       apErr('ap-ack', $('#ap-ack').checked ? '' : 'Please confirm you’ve read the privacy notice.')
     ];
     if (ok.includes(false)) { af.querySelector('[aria-invalid=true]').focus(); return; }
     const subject = `Application: ${job.title}`;
     const body = [`Role: ${job.title}`, `Name: ${v('ap-name')}`, `Email: ${v('ap-email')}`, `Phone: ${v('ap-phone')}`,
       ...(v('ap-link') ? [`LinkedIn or portfolio: ${v('ap-link')}`] : []), '', v('ap-note'), '', '(CV attached)'].join('\n');
-    dlg.querySelector('[data-mailbox]').textContent = JOBS_EMAIL;
-    dlg.querySelector('[data-body]').textContent = `To: ${JOBS_EMAIL}\nSubject: ${subject}\n\n${body}`;
-    dlg.classList.add('ready');
-    location.href = `mailto:${JOBS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    apBusy = true; apSend.disabled = true; apSend.textContent = 'Sending…'; apStatus.textContent = '';
+    const tryAgain = 'Your details are still here. Please try again in a moment, or email your CV to <a href="mailto:' + JOBS_EMAIL + '">' + JOBS_EMAIL + '</a>.';
+    try {
+      const f = cvIn.files[0];
+      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        role: job.title, name: v('ap-name'), email: v('ap-email'), phone: v('ap-phone'), link: v('ap-link'), note: v('ap-note'),
+        website: '', cv: { name: f.name, type: f.type, data: await toB64(f) } }) });
+      let data = {}; try { data = await res.json(); } catch (_) {}
+      if (res.ok && data.ok === true) {
+        dlg.classList.add('sentok'); dlg.querySelector('.done').focus();
+      } else if (data.error === 'not_configured') {
+        dlg.querySelector('[data-mailbox]').textContent = JOBS_EMAIL;
+        dlg.querySelector('[data-body]').textContent = `To: ${JOBS_EMAIL}\nSubject: ${subject}\n\n${body}`;
+        dlg.querySelector('[data-mailto]').href = `mailto:${JOBS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        dlg.classList.add('ready'); dlg.querySelector('.sent').focus();
+      } else {
+        apStatus.innerHTML = '<b>Sorry, your application wasn’t sent.</b> ' + tryAgain; apStatus.focus();
+      }
+    } catch (_) {
+      apStatus.innerHTML = '<b>Sorry, your application wasn’t sent.</b> ' + tryAgain; apStatus.focus();
+    } finally {
+      apBusy = false; apSend.disabled = false; apSend.innerHTML = apSendHTML;
+    }
   });
   dlg.querySelector('[data-copy]').addEventListener('click', e => {
     const b = e.currentTarget, txt = dlg.querySelector('[data-body]').textContent;
