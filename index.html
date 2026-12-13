@@ -1360,22 +1360,22 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   /* ---------- Careers ---------- */
   const JOBS_EMAIL = 'support@itjunkys.com'; // where applications go
   const JOBS = [
-    {id:'business-sales-executive', title:'Business Sales Executive', where:'Littlehampton area, with local travel', pay:'£45,000 a year',
+    {id:'business-sales-executive', title:'Business Sales Executive', where:'Littlehampton area, with local travel',
      intro:'ITjunkys looks after the IT of small businesses and offices across West Sussex. We’re looking for a Business Sales Executive to win new clients for our business support in Littlehampton, Rustington, Worthing and nearby.',
      doing:['Find and contact local small businesses, offices and shops by phone, email, LinkedIn and in person','Run discovery meetings to understand their IT and what keeps going wrong','Present our business support and build simple proposals with our technical team','Manage your pipeline and follow up until the deal is closed','Hand new clients over smoothly and look for chances to grow existing accounts'],
      you:['Experience in B2B sales, ideally IT, telecoms or business services','Confident on the phone and face to face, and organised with follow-ups','Able to explain technical ideas without jargon'],
-     offer:['£45,000 a year','A clear patch of local businesses and support from our engineers','A growing local company with room to shape the role']},
-    {id:'marketing-social-media-coordinator', title:'Marketing & Social Media Coordinator', where:'Littlehampton', pay:'£38,000 a year',
+     offer:['A clear patch of local businesses and support from our engineers','A growing local company with room to shape the role']},
+    {id:'marketing-social-media-coordinator', title:'Marketing & Social Media Coordinator', where:'Littlehampton',
      intro:'ITjunkys is a local tech support and IT services company with hubs in Littlehampton, Rustington and Worthing. We’re looking for a Marketing & Social Media Coordinator to make us the first name people think of when their tech breaks.',
      doing:['Plan and post content on Facebook, Instagram and LinkedIn: repair stories, tips, offers and behind-the-scenes','Keep our website, Google Business profiles and reviews up to date for all three hubs','Run local campaigns, online and in the community, for home customers and small businesses','Produce simple graphics and short videos in our brand style','Track what works (enquiries, bookings, followers) and report monthly'],
      you:['Experience running social media or marketing for a business, ideally local or retail','Good writer with an eye for design, comfortable with Canva or similar','Organised and able to work independently in a small team','Interest in technology is a plus'],
-     offer:['£38,000 a year','Freedom to shape the ITjunkys brand from the start','A small, local team based in Littlehampton']}
+     offer:['Freedom to shape the ITjunkys brand from the start','A small, local team based in Littlehampton']}
   ];
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
   $('#jobs').innerHTML = JOBS.map(j => `
     <article class="job" id="job-${j.id}">
       <h3>${esc(j.title)}</h3>
-      <ul class="meta"><li>${esc(j.where)}</li><li class="pay">${esc(j.pay)}</li></ul>
+      <ul class="meta"><li>${esc(j.where)}</li></ul>
       <p>${esc(j.intro)}</p>
       <details><summary>Role details <svg class="i"><use href="#i-chev"/></svg></summary>
         <h4>What you’ll do</h4><ul>${li(j.doing)}</ul>
