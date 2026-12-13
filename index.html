@@ -6,6 +6,11 @@
 <title>IT Junkys | Technology Support &amp; IT Services</title>
 <meta name="claude:search" content="Homepage for IT Junkys, with an animated hero showing a repair request moving from customer to technician, a technology support and IT services business. Visitors pick a category and fill in a four-step repair request for their device and issues, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
 <meta name="description" content="IT Junkys helps with phone repairs, laptops, Wi-Fi, printers and office technology. Tell us what's wrong and we'll point you to the right next step.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#161D33">
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -203,6 +208,7 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .rf-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .rf-actions .btn-o{min-height:50px}
 .rf-actions .grow{flex:1}
+.rf-actions [hidden]{display:none}
 .rf-rv{display:grid;gap:14px}
 .rf-rv section{border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px}
 .rf-rv header{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -260,6 +266,19 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 .apply.ready .fields{display:none}
 .apply.ready .sent{display:block}
 .apply .mailbox{font:800 18px var(--head);overflow-wrap:anywhere}
+.ack{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;line-height:1.45;cursor:pointer}
+.ack input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
+.pbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin-left:auto;background:var(--ink);color:#CBD5E1;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 18px;box-shadow:0 24px 48px -16px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font-size:15px;line-height:1.45}
+.pbar[hidden]{display:none}
+.pbar p{flex:1 1 260px}
+.pbar b{color:#fff}
+.pbar a{color:#A9B8FF}
+.pbar .btn{min-height:44px;padding:0 20px;font-size:15px}
+.senior{display:flex;gap:12px;align-items:center;background:var(--blue-t);border:1px solid #C9D3FF;border-radius:16px;padding:12px 16px;margin:0 0 22px;font-size:15.5px;line-height:1.45;color:var(--navy)}
+.senior b{color:var(--blue)}
+.senior .pct{flex:none;font:900 18px/1 var(--head);color:#fff;background:var(--blue);border-radius:12px;padding:10px 10px}
+.svc .senior{margin:4px 0 0;padding:10px 12px;font-size:14.5px}
+.svc .senior .pct{font-size:15px;padding:8px}
 /* social */
 .social{display:flex;flex-wrap:wrap;gap:10px}
 .social a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;text-decoration:none;font:700 15px var(--body);transition:background .2s,border-color .2s}
@@ -534,6 +553,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
           <h3>Mobile Phone</h3>
           <p>Screens, batteries, charging faults and setting up a new phone without losing what matters.</p>
           <ul><li>Screen &amp; battery</li><li>Charging</li><li>Data transfer</li></ul>
+          <p class="senior"><span class="pct">10%</span><span><b>Seniors save 10%</b> on mobile phone repairs.</span></p>
           <a class="tlink" href="#repair-mobile">Start a phone repair request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
@@ -663,6 +683,8 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
         </div>
         <div class="rf-f"><label class="rf-lbl" for="ap-note">Why you’d be great for this role</label><textarea class="rf-in" id="ap-note" aria-describedby="ap-note-err"></textarea><p class="rf-err" id="ap-note-err"></p></div>
         <p class="rf-priv">We use your application only to assess you for this role. See our <a href="/privacy#job-applicants">privacy notice</a> for how long we keep it and your rights.</p>
+        <label class="ack"><input type="checkbox" id="ap-ack" aria-describedby="ap-ack-err"><span>I’ve read the <a href="/privacy#job-applicants" target="_blank" rel="noopener">privacy notice</a> and understand how IT Junkys will use my application.</span></label>
+        <p class="rf-err" id="ap-ack-err"></p>
         <div class="rf-actions"><button type="button" class="btn btn-o" data-close>Cancel</button><span class="grow"></span><button type="submit" class="btn btn-p">Create my application email <svg class="i"><use href="#i-arrow"/></svg></button></div>
       </div>
       <div class="sent" aria-live="polite">
@@ -694,6 +716,11 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 </section>
 
 </main>
+
+<div class="pbar" id="pbar" role="region" aria-label="Privacy" hidden>
+  <p><b>Your privacy matters.</b> This website doesn’t use cookies, analytics or tracking. Read our <a href="/privacy">privacy notice</a> to see how we handle your information.</p>
+  <button type="button" class="btn btn-p" id="pbarOk">OK, got it</button>
+</div>
 
 <footer class="foot" aria-labelledby="foot-h">
   <h2 class="sr" id="foot-h">Footer</h2>
@@ -846,6 +873,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
     <form novalidate>
       <div class="rf-step" data-s="1">
         <h3 tabindex="-1">${esc(f.s1.title)}</h3><p class="sub">${esc(f.s1.sub)}</p>
+        ${k === 'mobile' ? '<p class="senior"><span class="pct">10%</span><span><b>Senior citizen discount:</b> 10% off mobile phone repairs. Just mention it when you book or visit a hub.</span></p>' : ''}
         ${f.types ? `<fieldset class="rf-f" data-req="type"><legend>Type of ${f.noun}</legend><div class="chips">${f.types.map(t =>
           `<label class="chip"><input type="radio" name="type" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div><p class="rf-err" id="${k}-type-err"></p></fieldset>` : ''}
         <div class="rf-grid">
@@ -898,6 +926,8 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
           <p class="rf-err" id="${k}-contact-err"></p>
         </fieldset>
         <p class="rf-priv"><b>How we use your details.</b> We use them to respond to this repair request and to carry out any repair you book. We won’t send you marketing unless you’ve agreed to it. See our <a href="/privacy">privacy notice</a> for how long we keep them and your rights.</p>
+        <label class="ack"><input type="checkbox" name="ack" aria-describedby="${k}-ack-err"><span>I’ve read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a> and understand how IT Junkys will use my details to respond to this request.</span></label>
+        <p class="rf-err" id="${k}-ack-err"></p>
       </div>
 
       <div class="rf-step" data-s="4" hidden>
@@ -973,6 +1003,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
       const digits = s.phone.replace(/\D/g, '');
       chk(/^[+\d\s()-]+$/.test(s.phone) && digits.length >= 10 && digits.length <= 15, `${k}-phone-err`, s.phone ? 'Enter a valid phone number, like 07700 900123.' : 'Enter your phone number.', E.phone);
       chk(!!s.contact, `${k}-contact-err`, 'Choose how you’d like us to contact you.', null, fm.querySelector('input[name=contact]'));
+      chk(E.ack.checked, `${k}-ack-err`, 'Please confirm you’ve read the privacy notice.', null, E.ack);
     }
     if (!ok && first && !quiet) first.focus();
     return ok;
@@ -997,7 +1028,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
         <ul>${s.issues.map(i => `<li><span>${esc(issueLabel(s, i))}</span><span class="st">${statusHtml(s, i)}</span></li>`).join('')}</ul>
         ${s.notes ? `<dl>${row('Notes', s.notes)}</dl>` : ''}</section>
       <section><header><h4>Your details</h4><button type="button" class="edit" data-go="3">Edit<span class="sr"> contact details</span></button></header>
-        <dl>${row('Name', s.name)}${row('Email', s.email)}${row('Phone', s.phone)}${row('Contact by', s.contact)}</dl></section>`;
+        <dl>${row('Name', s.name)}${row('Email', s.email)}${row('Phone', s.phone)}${row('Contact by', s.contact)}${row('Privacy notice', 'Read and understood')}</dl></section>`;
   };
 
   const summaryText = s => {
@@ -1206,6 +1237,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   dlg.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => opener?.focus());
   af.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') apErr(e.target.id, ''); });
+  af.addEventListener('change', e => { if (e.target.id === 'ap-ack' && e.target.checked) apErr('ap-ack', ''); });
   const apErr = (id, msg) => { $('#' + id + '-err').textContent = msg; $('#' + id).setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
   af.addEventListener('submit', e => {
     e.preventDefault();
@@ -1215,7 +1247,8 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
       apErr('ap-name', v('ap-name') ? '' : 'Enter your name.'),
       apErr('ap-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('ap-email')) ? '' : 'Enter a valid email address.'),
       apErr('ap-phone', digits.length >= 10 && digits.length <= 15 ? '' : 'Enter a valid phone number.'),
-      apErr('ap-note', v('ap-note').length >= 20 ? '' : 'Tell us a little about why you’d suit the role (a sentence or two).')
+      apErr('ap-note', v('ap-note').length >= 20 ? '' : 'Tell us a little about why you’d suit the role (a sentence or two).'),
+      apErr('ap-ack', $('#ap-ack').checked ? '' : 'Please confirm you’ve read the privacy notice.')
     ];
     if (ok.includes(false)) { af.querySelector('[aria-invalid=true]').focus(); return; }
     const subject = `Application: ${job.title}`;
@@ -1252,6 +1285,11 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   document.querySelectorAll('.fgroup summary').forEach(s => s.addEventListener('click', e => { if (mq.matches) e.preventDefault(); }));
 
   $('#yr').textContent = new Date().getFullYear();
+  /* Privacy banner: shown until dismissed; the dismissal is remembered on this device only */
+  const pbar = $('#pbar'), PKEY = 'itj-privacy-notice-seen';
+  let seen = false; try { seen = localStorage.getItem(PKEY) === '1'; } catch (e) {}
+  pbar.hidden = seen;
+  $('#pbarOk').addEventListener('click', () => { pbar.hidden = true; try { localStorage.setItem(PKEY, '1'); } catch (e) {} });
   const net = document.querySelector('.hero-fig svg.net'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   const syncMotion = () => { if (!net) return; rm.matches ? (net.pauseAnimations(), net.setCurrentTime(1.2)) : net.unpauseAnimations(); };
   rm.addEventListener('change', syncMotion); syncMotion();
