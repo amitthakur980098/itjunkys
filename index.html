@@ -300,6 +300,8 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 .svc ul{list-style:none;padding:0;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
 .svc li{font-size:14px;font-weight:600;color:var(--navy);background:var(--ice);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
 .svc .tlink{margin-top:auto;padding-top:8px}
+.svc .senior{margin-top:auto}
+.svc .senior + .tlink{margin-top:10px}
 @media(max-width:960px){.cards3{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.cards3{grid-template-columns:1fr}}
 
@@ -559,6 +561,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
           <h3>Laptop &amp; IT Gadgets</h3>
           <p>Troubleshooting, slow performance, upgrades and accessories, plus help backing up your files.</p>
           <ul><li>Troubleshooting</li><li>Performance</li><li>Backup</li></ul>
+          <p class="senior"><span class="pct">10%</span><span><b>Seniors save 10%</b> on laptop and gadget repairs.</span></p>
           <a class="tlink" href="#repair-laptop">Start a laptop or gadget request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
@@ -568,6 +571,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
           <h3>Home &amp; Office</h3>
           <p>Printers, Wi-Fi and networks, office equipment and smart home devices that won’t connect.</p>
           <ul><li>Printers</li><li>Wi-Fi</li><li>Smart home</li></ul>
+          <p class="senior"><span class="pct">10%</span><span><b>Seniors save 10%</b> on home and office support.</span></p>
           <a class="tlink" href="#repair-home">Start a home &amp; office request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
@@ -865,7 +869,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
     <form novalidate>
       <div class="rf-step" data-s="1">
         <h3 tabindex="-1">${esc(f.s1.title)}</h3><p class="sub">${esc(f.s1.sub)}</p>
-        ${k === 'mobile' ? '<p class="senior"><span class="pct">10%</span><span><b>Senior citizen discount:</b> 10% off mobile phone repairs. Just mention it when you book or visit a hub.</span></p>' : ''}
+        <p class="senior"><span class="pct">10%</span><span><b>Senior citizen discount:</b> 10% off ${{mobile:'mobile phone repairs', laptop:'laptop and gadget repairs', home:'home and office support'}[k] || 'all our services'}. Just mention it when you book or visit a hub.</span></p>
         ${f.types ? `<fieldset class="rf-f" data-req="type"><legend>Type of ${f.noun}</legend><div class="chips">${f.types.map(t =>
           `<label class="chip"><input type="radio" name="type" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div><p class="rf-err" id="${k}-type-err"></p></fieldset>` : ''}
         <div class="rf-grid">
