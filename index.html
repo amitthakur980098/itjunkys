@@ -442,7 +442,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 
 <header class="hdr" id="top">
   <div class="wrap">
-    <a class="wm" href="#top" aria-label="IT Junkys home">
+    <a class="wm" href="/" aria-label="IT Junkys home">
       <b><span>IT</span>junkys</b>
       <small>Technology Support &amp; IT Services</small>
     </a>
@@ -718,7 +718,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <a class="wm" href="#top" aria-label="IT Junkys, back to top"><b><span>IT</span>junkys</b><small>Technology Support &amp; IT Services</small></a>
+        <a class="wm" href="/" aria-label="IT Junkys, back to top"><b><span>IT</span>junkys</b><small>Technology Support &amp; IT Services</small></a>
         <div class="foot-cta">
           <b>Need a hand with your tech?</b>
           <p>Tell us what’s going on and we’ll point you to the right help.</p>
@@ -750,7 +750,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
     </div>
     <div class="foot-bot">
       <span>© <span id="yr">2026</span> IT Junkys. Technology Support &amp; IT Services.</span>
-      <a class="totop" href="#top">Back to top <svg class="i"><use href="#i-up"/></svg></a>
+      <a class="totop" href="/">Back to top <svg class="i"><use href="#i-up"/></svg></a>
       <div class="legal">
         <a href="/privacy">Privacy notice</a>
         <a href="/privacy#cookies">Cookies</a>
@@ -1277,6 +1277,13 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   document.querySelectorAll('.fgroup summary').forEach(s => s.addEventListener('click', e => { if (mq.matches) e.preventDefault(); }));
 
   $('#yr').textContent = new Date().getFullYear();
+  /* Home and back-to-top links: scroll up and keep the address as plain itjunkys.com */
+  if (location.hash === '#top') history.replaceState(null, '', location.pathname + location.search);
+  document.querySelectorAll('a.wm, a.totop').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '/');
+  }));
   const net = document.querySelector('.hero-fig svg.net'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   const syncMotion = () => { if (!net) return; rm.matches ? (net.pauseAnimations(), net.setCurrentTime(1.2)) : net.unpauseAnimations(); };
   rm.addEventListener('change', syncMotion); syncMotion();
