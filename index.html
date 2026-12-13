@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IT Junkys | Technology Support &amp; IT Services</title>
-<meta name="claude:search" content="Homepage for IT Junkys, a technology support and IT services business. Visitors pick a category and fill in a four-step repair request for their device and issues, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
+<meta name="claude:search" content="Homepage for IT Junkys, with an animated hero showing a repair request moving from customer to technician, a technology support and IT services business. Visitors pick a category and fill in a four-step repair request for their device and issues, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
 <meta name="description" content="IT Junkys helps with phone repairs, laptops, Wi-Fi, printers and office technology. Tell us what's wrong and we'll point you to the right next step.">
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -105,14 +105,32 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
 .hero .tlink{color:#fff}
 .hero .tlink:hover{color:#C7D2FE}
-.hero-fig{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:5/4.4;background:linear-gradient(140deg,#24305A,#111833);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.hero-fig img{width:100%;height:100%;object-fit:cover}
-.hero-fig .fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.18)}
-.hero-fig .fallback svg{width:38%;height:auto;stroke-width:1}
-.hero-fig figcaption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(11,15,25,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 16px;font-size:14.5px;color:#E2E8F0;line-height:1.4}
-.hero-fig figcaption span.ic{width:38px;height:38px;border-radius:12px;background:var(--blue);display:grid;place-items:center;flex:none;color:#fff}
-.hero-fig figcaption svg{width:20px;height:20px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-fig{aspect-ratio:4/3}}
+.hero-fig{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:500/440;background:#0B0F19;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);container-type:inline-size}
+.hero-fig::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 40%,rgba(59,93,255,.18),transparent 70%);pointer-events:none}
+.hero-fig svg.net{position:absolute;inset:0;width:100%;height:100%}
+.mv{position:absolute;border-radius:clamp(10px,3.6cqw,18px);padding:clamp(8px,3cqw,16px) clamp(10px,3.4cqw,18px);font-size:clamp(10.5px,3.1cqw,15.5px);line-height:1.35;color:#E2E8F0;background:#1A2036;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.mv .lb{display:flex;align-items:center;gap:.5em;font-size:.86em;color:#94A3B8;margin-bottom:.55em}
+.mv .lb svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mv .msg{background:#262E48;border-radius:.7em;padding:.55em .8em;color:#fff}
+.mv.a{left:4.8%;top:5.5%;width:48%}
+.mv.b{left:47%;top:35%;width:48.5%;background:var(--blue);border-color:transparent;box-shadow:0 24px 48px -18px rgba(59,93,255,.7)}
+.mv.b .lb{color:#DCE3FF}
+.mv.b .msg{background:rgba(255,255,255,.16)}
+.mv.b .row{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.55em}
+.mv.b .row span{font-size:.82em;font-weight:700;background:#fff;color:var(--navy);border-radius:999px;padding:.25em .7em}
+.mv.c{left:4.8%;top:70%;width:48%}
+.mv.c b{display:block;color:#fff;font-weight:700;margin-bottom:.5em}
+.mv.c .ok{display:inline-flex;align-items:center;gap:.4em;font-weight:800;font-size:.9em;color:#0B0F19;background:#A9B8FF;border-radius:999px;padding:.3em .8em}
+.mv.c .ok svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mv.p{right:4%;top:80.5%;border-radius:999px;padding:.55em 1em;background:#fff;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:.45em;white-space:nowrap;font-size:clamp(10px,2.8cqw,14.5px)}
+.mv.p svg{width:1.2em;height:1.2em;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mv.a,.mv.b,.mv.c{animation:lit 9s ease-in-out infinite}
+.mv.b{animation-delay:3s}.mv.c{animation-delay:6s}
+@keyframes lit{0%,28%,100%{transform:none}8%,20%{transform:translateY(-3px)}}
+
+.mv.a{animation-name:lit,ringA}.mv.c{animation-name:lit,ringA}
+@keyframes ringA{0%,30%,100%{border-color:rgba(255,255,255,.09)}8%,20%{border-color:rgba(169,184,255,.7)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 
 /* trust strip */
 .trust{border-bottom:1px solid var(--line)}
@@ -441,13 +459,41 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
         <a class="tlink" href="#services">Explore our services <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <figure class="hero-fig">
-      <div class="fallback" aria-hidden="true"><svg class="i"><use href="#i-tool"/></svg></div>
-      <img src="/images/hero.jpg"
-           alt="A technician working on the open circuit board of a device with precision tools on a repair bench"
-           width="1400" height="1225" fetchpriority="high"
-           onerror="this.remove()">
-      <figcaption><span class="ic"><svg class="i"><use href="#i-tool"/></svg></span>Phones, laptops and everyday tech, looked at carefully by people who know them.</figcaption>
+    <figure class="hero-fig" role="img" aria-label="Animated illustration of how IT Junkys helps: a customer’s cracked phone screen becomes a repair request at a local hub, a technician repairs and tests it, and it’s ready to collect.">
+      <svg class="net" viewBox="0 0 500 440" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="dotg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#A9B8FF"/><stop offset="1" stop-color="#3B5DFF" stop-opacity="0"/></radialGradient>
+        </defs>
+        <polygon points="130,100 236,215 130,310" fill="#3B5DFF" fill-opacity=".09"/>
+        <path id="pAB" d="M130 100 L236 215" stroke="#3B5DFF" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+        <path id="pBC" d="M300 278 L130 310" stroke="#3B5DFF" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+        <path id="pAC" d="M90 100 L90 310" stroke="#64748B" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
+        <path id="pBP" d="M400 278 L380 356" stroke="#94A3B8" stroke-opacity=".5" stroke-width="1" fill="none"/>
+        <path id="pCP" d="M240 375 L286 375" stroke="#94A3B8" stroke-opacity=".5" stroke-width="1" fill="none"/>
+        <g class="dots">
+          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin="0s"><mpath href="#pAB"/></animateMotion></circle>
+          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin="1.5s"><mpath href="#pAB"/></animateMotion></circle>
+          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin=".75s"><mpath href="#pBC"/></animateMotion></circle>
+          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin="2.25s"><mpath href="#pBC"/></animateMotion></circle>
+          <circle r="4" fill="url(#dotg)"><animateMotion dur="4.5s" repeatCount="indefinite" begin="0s"><mpath href="#pAC"/></animateMotion></circle>
+          <circle r="4" fill="url(#dotg)"><animateMotion dur="2.5s" repeatCount="indefinite" begin="1s"><mpath href="#pBP"/></animateMotion></circle>
+        </g>
+      </svg>
+      <div class="mv a" aria-hidden="true">
+        <p class="lb"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Customer · Phone</p>
+        <p class="msg">My screen’s cracked. Can you help?</p>
+      </div>
+      <div class="mv b" aria-hidden="true">
+        <p class="lb"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/></svg>Repair request</p>
+        <p class="msg">iPhone · Screen damage</p>
+        <p class="row"><span>Booked in</span><span>Littlehampton hub</span></p>
+      </div>
+      <div class="mv c" aria-hidden="true">
+        <p class="lb"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Technician</p>
+        <b>Repaired and tested</b>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ready to collect</span>
+      </div>
+      <div class="mv p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Real people, local hubs</div>
     </figure>
   </div>
 </section>
@@ -1206,6 +1252,9 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   document.querySelectorAll('.fgroup summary').forEach(s => s.addEventListener('click', e => { if (mq.matches) e.preventDefault(); }));
 
   $('#yr').textContent = new Date().getFullYear();
+  const net = document.querySelector('.hero-fig svg.net'), rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const syncMotion = () => { if (!net) return; rm.matches ? (net.pauseAnimations(), net.setCurrentTime(1.2)) : net.unpauseAnimations(); };
+  rm.addEventListener('change', syncMotion); syncMotion();
 }
 </script>
 </body>
