@@ -82,7 +82,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .nav a:hover{background:var(--ice);color:var(--blue)}
 .hdr .btn{min-height:46px;padding:0 22px;font-size:15px}
 .menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center}
-@media(max-width:980px){
+@media(max-width:1120px){
   .menu-btn{display:inline-flex}
   .hdr .wrap>.btn{display:none}
   .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:12px clamp(18px,4vw,32px) 20px;box-shadow:0 20px 30px -20px rgba(22,29,51,.25);display:none}
@@ -91,7 +91,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   .nav .btn{margin-top:10px;color:#fff;justify-content:center}
   .nav .btn:hover{color:#fff;background:var(--blue-d)}
 }
-@media(min-width:981px){.nav .btn{display:none}}
+@media(min-width:1121px){.nav .btn{display:none}}
 
 /* hero */
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
@@ -210,6 +210,38 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .legal a{color:#CBD5E1}
 .legal a:hover{color:#fff}
 .legal .ph{background:rgba(255,193,7,.12);color:#FCD34D;border-color:rgba(252,211,77,.5)}
+/* careers */
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:860px){.jobs{grid-template-columns:1fr}}
+.job{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);background:#fff}
+.job h3{font-size:24px}
+.job .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.job .meta li{font:700 14px var(--body);background:var(--ice);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.job .meta li.pay{background:var(--blue-t);border-color:#C9D3FF;color:var(--blue)}
+.job>p{color:var(--slate);font-size:16px}
+.job details{border-top:1px solid var(--line);padding-top:4px}
+.job summary{cursor:pointer;font:800 16px var(--head);color:var(--blue);padding:10px 0;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.job summary::-webkit-details-marker{display:none}
+.job summary svg{width:18px;height:18px;transition:transform .2s}
+.job details[open] summary svg{transform:rotate(180deg)}
+.job h4{font:800 16px var(--head);margin:14px 0 6px}
+.job details ul{margin:0;padding-left:20px;font-size:15.5px;color:var(--navy)}
+.job details li{margin-bottom:5px}
+.job .btn{align-self:flex-start;margin-top:auto}
+.jobs-note{margin-top:24px;color:var(--slate);font-size:15px}
+dialog.apply{border:0;border-radius:var(--r-lg);padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 40px 80px -20px rgba(11,15,25,.5);color:var(--navy)}
+dialog.apply::backdrop{background:rgba(11,15,25,.6)}
+.apply form{padding:clamp(22px,4vw,34px)}
+.apply .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px}
+.apply h3{font-size:24px}
+.apply .x{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;flex:none;color:var(--navy)}
+.apply .sub{color:var(--slate);font-size:15.5px;margin-bottom:18px}
+.apply .rf-grid{gap:14px 16px}
+.apply .rf-f{margin:14px 0 0}
+.apply .sent{display:none}
+.apply.ready .fields{display:none}
+.apply.ready .sent{display:block}
+.apply .mailbox{font:800 18px var(--head);overflow-wrap:anywhere}
 /* social */
 .social{display:flex;flex-wrap:wrap;gap:10px}
 .social a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;text-decoration:none;font:700 15px var(--body);transition:background .2s,border-color .2s}
@@ -386,6 +418,7 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
       <a href="#repair-laptop">Laptop &amp; IT Gadgets</a>
       <a href="#repair-home">Home &amp; Office</a>
       <a href="#how">How it works</a>
+      <a href="#careers">Careers</a>
       <a class="btn btn-p" href="#finder">Book a service</a>
     </nav>
     <a class="btn btn-p" href="#finder">Book a service</a>
@@ -562,6 +595,41 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
   </div>
 </section>
 
+<section class="sec" id="careers" aria-labelledby="careers-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="careers-h">Work with us</h2>
+      <p class="lede">We’re growing our team in Littlehampton. If you like helping people and businesses get more from their technology, we’d love to hear from you.</p>
+    </div>
+    <div class="jobs" id="jobs"></div>
+    <p class="jobs-note">We welcome applications from everyone. Read how we handle applicant information in our <a href="/privacy#job-applicants">privacy notice</a>.</p>
+  </div>
+  <dialog class="apply" id="applyDlg" aria-labelledby="applyH">
+    <form method="dialog" novalidate id="applyForm">
+      <div class="hd"><h3 id="applyH">Apply</h3><button type="button" class="x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+      <div class="fields">
+        <p class="sub">Fill in your details and we’ll open an email to us with your application ready to send. Attach your CV to that email before you send it.</p>
+        <div class="rf-grid">
+          <div><label class="rf-lbl" for="ap-name">Full name</label><input class="rf-in" id="ap-name" autocomplete="name" aria-describedby="ap-name-err"><p class="rf-err" id="ap-name-err"></p></div>
+          <div><label class="rf-lbl" for="ap-email">Email</label><input class="rf-in" id="ap-email" type="email" autocomplete="email" aria-describedby="ap-email-err"><p class="rf-err" id="ap-email-err"></p></div>
+          <div><label class="rf-lbl" for="ap-phone">Phone number</label><input class="rf-in" id="ap-phone" type="tel" autocomplete="tel" aria-describedby="ap-phone-err"><p class="rf-err" id="ap-phone-err"></p></div>
+          <div><label class="rf-lbl" for="ap-link">LinkedIn or portfolio<small>Optional</small></label><input class="rf-in" id="ap-link" type="url" placeholder="https://"></div>
+        </div>
+        <div class="rf-f"><label class="rf-lbl" for="ap-note">Why you’d be great for this role</label><textarea class="rf-in" id="ap-note" aria-describedby="ap-note-err"></textarea><p class="rf-err" id="ap-note-err"></p></div>
+        <p class="rf-priv">We use your application only to assess you for this role. See our <a href="/privacy#job-applicants">privacy notice</a> for how long we keep it and your rights.</p>
+        <div class="rf-actions"><button type="button" class="btn btn-o" data-close>Cancel</button><span class="grow"></span><button type="submit" class="btn btn-p">Create my application email <svg class="i"><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div class="sent" aria-live="polite">
+        <p class="sub">Your email app should now be open with your application filled in. <b>Remember to attach your CV, then press send.</b> Nothing has been sent yet.</p>
+        <p class="sub">If no email opened, send your CV and the details below to:</p>
+        <p class="mailbox" data-mailbox></p>
+        <pre class="rf-priv" data-body style="white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--navy)"></pre>
+        <div class="rf-actions"><button type="button" class="btn btn-o" data-copy>Copy application</button><span class="grow"></span><button type="button" class="btn btn-p" data-close>Done</button></div>
+      </div>
+    </form>
+  </dialog>
+</section>
+
 <section class="sec ice" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="sec-head">
@@ -608,6 +676,7 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
         <summary>Help &amp; Information <svg class="i"><use href="#i-chev"/></svg></summary>
         <ul>
           <li><a href="#how">How it works</a></li>
+          <li><a href="#careers">Careers</a></li>
           <li><a href="#finder">Repair request</a></li>
           <li><a href="#requests">Common support requests</a></li>
           <li><a href="#contact">Our hubs &amp; contact</a></li>
@@ -1050,6 +1119,71 @@ select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
       <p>${esc(r.text)}</p>
       <ul>${r.items.map(s => `<li><button type="button" data-cat="${r.cat}" data-issue="${esc(s)}">${esc(s)}<svg class="i"><use href="#i-arrow"/></svg></button></li>`).join('')}</ul>
     </article>`).join('');
+
+  /* ---------- Careers ---------- */
+  const JOBS_EMAIL = 'support@itjunkys.com'; // where applications go
+  const JOBS = [
+    {id:'business-sales-executive', title:'Business Sales Executive', where:'Littlehampton area, with local travel', pay:'£45,000 a year',
+     intro:'IT Junkys looks after the IT of small businesses and offices across West Sussex. We’re looking for a Business Sales Executive to win new clients for our business support in Littlehampton, Rustington, Worthing and nearby.',
+     doing:['Find and contact local small businesses, offices and shops by phone, email, LinkedIn and in person','Run discovery meetings to understand their IT and what keeps going wrong','Present our business support and build simple proposals with our technical team','Manage your pipeline and follow up until the deal is closed','Hand new clients over smoothly and look for chances to grow existing accounts'],
+     you:['Experience in B2B sales, ideally IT, telecoms or business services','Confident on the phone and face to face, and organised with follow-ups','Able to explain technical ideas without jargon'],
+     offer:['£45,000 a year','A clear patch of local businesses and support from our engineers','A growing local company with room to shape the role']},
+    {id:'marketing-social-media-coordinator', title:'Marketing & Social Media Coordinator', where:'Littlehampton', pay:'£38,000 a year',
+     intro:'IT Junkys is a local tech support and IT services company with hubs in Littlehampton, Rustington and Worthing. We’re looking for a Marketing & Social Media Coordinator to make us the first name people think of when their tech breaks.',
+     doing:['Plan and post content on Facebook, Instagram and LinkedIn: repair stories, tips, offers and behind-the-scenes','Keep our website, Google Business profiles and reviews up to date for all three hubs','Run local campaigns, online and in the community, for home customers and small businesses','Produce simple graphics and short videos in our brand style','Track what works (enquiries, bookings, followers) and report monthly'],
+     you:['Experience running social media or marketing for a business, ideally local or retail','Good writer with an eye for design, comfortable with Canva or similar','Organised and able to work independently in a small team','Interest in technology is a plus'],
+     offer:['£38,000 a year','Freedom to shape the IT Junkys brand from the start','A small, local team based in Littlehampton']}
+  ];
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#jobs').innerHTML = JOBS.map(j => `
+    <article class="job" id="job-${j.id}">
+      <h3>${esc(j.title)}</h3>
+      <ul class="meta"><li>${esc(j.where)}</li><li class="pay">${esc(j.pay)}</li></ul>
+      <p>${esc(j.intro)}</p>
+      <details><summary>Role details <svg class="i"><use href="#i-chev"/></svg></summary>
+        <h4>What you’ll do</h4><ul>${li(j.doing)}</ul>
+        <h4>About you</h4><ul>${li(j.you)}</ul>
+        <h4>What we offer</h4><ul>${li(j.offer)}</ul>
+      </details>
+      <button type="button" class="btn btn-p" data-apply="${j.id}">Apply for this role <svg class="i"><use href="#i-arrow"/></svg></button>
+    </article>`).join('');
+
+  const dlg = $('#applyDlg'), af = $('#applyForm');
+  let job = null, opener = null;
+  $('#jobs').addEventListener('click', e => {
+    const b = e.target.closest('[data-apply]'); if (!b) return;
+    job = JOBS.find(j => j.id === b.dataset.apply); opener = b;
+    $('#applyH').textContent = 'Apply: ' + job.title;
+    dlg.classList.remove('ready');
+    dlg.showModal(); $('#ap-name').focus();
+  });
+  dlg.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => opener?.focus());
+  af.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') apErr(e.target.id, ''); });
+  const apErr = (id, msg) => { $('#' + id + '-err').textContent = msg; $('#' + id).setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
+  af.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => $('#' + id).value.trim();
+    const digits = v('ap-phone').replace(/\D/g, '');
+    const ok = [
+      apErr('ap-name', v('ap-name') ? '' : 'Enter your name.'),
+      apErr('ap-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('ap-email')) ? '' : 'Enter a valid email address.'),
+      apErr('ap-phone', digits.length >= 10 && digits.length <= 15 ? '' : 'Enter a valid phone number.'),
+      apErr('ap-note', v('ap-note').length >= 20 ? '' : 'Tell us a little about why you’d suit the role (a sentence or two).')
+    ];
+    if (ok.includes(false)) { af.querySelector('[aria-invalid=true]').focus(); return; }
+    const subject = `Application: ${job.title}`;
+    const body = [`Role: ${job.title}`, `Name: ${v('ap-name')}`, `Email: ${v('ap-email')}`, `Phone: ${v('ap-phone')}`,
+      ...(v('ap-link') ? [`LinkedIn or portfolio: ${v('ap-link')}`] : []), '', v('ap-note'), '', '(CV attached)'].join('\n');
+    dlg.querySelector('[data-mailbox]').textContent = JOBS_EMAIL;
+    dlg.querySelector('[data-body]').textContent = `To: ${JOBS_EMAIL}\nSubject: ${subject}\n\n${body}`;
+    dlg.classList.add('ready');
+    location.href = `mailto:${JOBS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+  dlg.querySelector('[data-copy]').addEventListener('click', e => {
+    const b = e.currentTarget, txt = dlg.querySelector('[data-body]').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy application', 2000); }, () => {});
+  });
 
   /* ---------- Header ---------- */
   const nav = $('#nav'), mb = $('#menuBtn'), hdr = document.querySelector('.hdr');
