@@ -335,6 +335,36 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 .bcard ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
 .bcard li{padding-left:20px;position:relative}
 .bcard li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.bq{margin-top:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:var(--r-lg);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(22,29,51,.45)}
+.bq-info{background:var(--navy);color:#CBD5E1;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:14px}
+.bq-eye{margin:0;font:800 14px var(--body);color:#A9B8FF;letter-spacing:.02em}
+.bq-info h3{margin:0;color:#fff;font:900 clamp(26px,3vw,34px)/1.12 var(--head)}
+.bq-info>p{margin:0;font-size:16.5px;line-height:1.6}
+.bq-pts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:16px}
+.bq-pts li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.bq-pts svg.i{flex:none;width:26px;height:26px;padding:5px;border-radius:9px;background:var(--blue);color:#fff;stroke-width:3}
+.bq-pts b{display:block;color:#fff;font:800 16.5px var(--head);margin-bottom:2px}
+.bq-call{margin-top:auto!important;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:15px!important}
+.bq-call a{color:#fff;font-weight:800}
+.bq-form{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:20px}
+.bq .rf-grid>div{display:flex;flex-direction:column}
+.bq .rf-grid .rf-lbl{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:2px}
+.bq-req{margin:0;font-size:14px;color:var(--slate)}
+.ast{color:#B91C1C;margin-left:2px}
+.bq-help{margin:0}
+.bq-help .chip span{min-height:44px;font-size:15px}
+.bq-hint{margin:-4px 0 10px;font-size:14.5px;color:var(--slate)}
+.bq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bq-privacy{margin:0;font-size:14.5px;color:var(--slate)}
+.bq-foot{display:flex}
+.bq-foot .btn[disabled]{opacity:.65;cursor:progress;transform:none}
+.bq-status:empty{display:none}
+.bq-status{border-radius:var(--r-sm);padding:14px 16px;font-size:15.5px;line-height:1.5;outline:none}
+.bq-status.ok{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
+.bq-status.bad{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+.bq-status a{color:inherit;font-weight:800}
+@media(max-width:900px){.bq{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bq-foot .btn{transition:none}}
 .biz-cta{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;justify-content:space-between;background:var(--navy);border-radius:var(--r-lg);padding:26px clamp(22px,4vw,40px);color:#CBD5E1}
 .biz-cta b{display:block;color:#fff;font:800 21px var(--head);margin-bottom:4px}
 @media(max-width:900px){.biz-grid{grid-template-columns:1fr}}
@@ -626,9 +656,57 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
         <ul><li>Backups and recovery planning</li><li>Device and account security</li><li>Practical advice for your team</li></ul>
       </article>
     </div>
-    <div class="biz-cta">
-      <div><b>Want to talk about your business IT?</b>Tell us how your team works and we’ll suggest where to start.</div>
-      <a class="btn btn-p" href="#contact">Contact IT Junkys <svg class="i"><use href="#i-arrow"/></svg></a>
+    <div class="bq" id="business-enquiry">
+      <aside class="bq-info" aria-labelledby="bq-h">
+        <p class="bq-eye">Let’s talk business</p>
+        <h3 id="bq-h">How can we support your business?</h3>
+        <p>Share a few details and our team can understand what you need and suggest a useful next step.</p>
+        <ul class="bq-pts">
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>No obligation</b>Tell us what’s going on and we’ll suggest where to start. There’s no commitment.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Built around your team</b>Support shaped to how many people you have and how you work.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Local people</b>Hubs in Littlehampton, Rustington and Worthing.</span></li>
+        </ul>
+        <p class="bq-call">Prefer to talk? Call our Littlehampton hub on <a href="tel:+441903726000">01903 726000</a>.</p>
+      </aside>
+      <form class="bq-form" id="bqForm" novalidate>
+        <p class="bq-req">Fields marked <span aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
+        <div class="rf-grid">
+          <div><label class="rf-lbl" for="bq-name">Your name <span class="ast" aria-hidden="true">*</span></label>
+            <input class="rf-in" id="bq-name" name="name" autocomplete="name" required aria-describedby="bq-name-e"><p class="rf-err" id="bq-name-e"></p></div>
+          <div><label class="rf-lbl" for="bq-email">Work email <span class="ast" aria-hidden="true">*</span></label>
+            <input class="rf-in" id="bq-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="bq-email-e"><p class="rf-err" id="bq-email-e"></p></div>
+          <div><label class="rf-lbl" for="bq-company">Company name <span class="ast" aria-hidden="true">*</span></label>
+            <input class="rf-in" id="bq-company" name="company" autocomplete="organization" required aria-describedby="bq-company-e"><p class="rf-err" id="bq-company-e"></p></div>
+          <div><label class="rf-lbl" for="bq-phone">Phone number <small>Optional</small></label>
+            <input class="rf-in" id="bq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="bq-phone-e"><p class="rf-err" id="bq-phone-e"></p></div>
+          <div><label class="rf-lbl" for="bq-size">How many people need support? <span class="ast" aria-hidden="true">*</span></label>
+            <select class="rf-in" id="bq-size" name="teamSize" required aria-describedby="bq-size-e"><option value="">Choose one</option><option>Just me</option><option>2–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>100+</option><option>Not sure</option></select><p class="rf-err" id="bq-size-e"></p></div>
+          <div><label class="rf-lbl" for="bq-when">When do you need support? <small>Optional</small></label>
+            <select class="rf-in" id="bq-when" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In 1–3 months</option><option>Just exploring</option></select></div>
+        </div>
+        <fieldset class="rf-f bq-help" aria-describedby="bq-help-e">
+          <legend>What can we help with? <span class="ast" aria-hidden="true">*</span><small>Choose all that apply</small></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="interests" value="Managed IT services"><span>Managed IT services</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="Devices and user support"><span>Devices and user support</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="Network and cloud support"><span>Network and cloud support</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="Security and continuity"><span>Security and continuity</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="Backup and recovery planning"><span>Backup and recovery planning</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="IT planning and projects"><span>IT planning and projects</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="Something else"><span>Something else</span></label>
+          </div>
+          <p class="rf-err" id="bq-help-e"></p>
+        </fieldset>
+        <div><label class="rf-lbl" for="bq-msg">Tell us a little more <span class="ast" aria-hidden="true">*</span></label>
+          <p class="bq-hint" id="bq-msg-h">For example, your current setup, what’s not working, or what you’d like to achieve.</p>
+          <textarea class="rf-in" id="bq-msg" name="message" rows="5" maxlength="3000" required aria-describedby="bq-msg-h bq-msg-e"></textarea><p class="rf-err" id="bq-msg-e"></p></div>
+        <div class="bq-hp" aria-hidden="true"><label for="bq-web">Leave this empty</label><input id="bq-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="bq-privacy">We’ll only use these details to respond to your enquiry. See our <a href="/privacy">privacy notice</a>.</p>
+        <div class="bq-foot">
+          <button type="submit" class="btn btn-p" id="bqSend">Send enquiry <svg class="i"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="bq-status" id="bqStatus" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -1288,6 +1366,75 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', '/');
   }));
+  /* Business IT enquiry: validates, then POSTs JSON to /api/enquiry. Success is shown only when the server accepts it. */
+  (() => {
+    const form = document.getElementById('bqForm');
+    if (!form) return;
+    const btn = document.getElementById('bqSend'), status = document.getElementById('bqStatus');
+    const btnHTML = btn.innerHTML;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const field = id => document.getElementById(id);
+    const setErr = (el, errId, msg) => {
+      const e = field(errId); e.textContent = msg || '';
+      if (el) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    };
+    let tried = false, busy = false;
+    const validate = () => {
+      const v = n => (form.elements[n].value || '').trim();
+      const bad = [];
+      const chk = (el, errId, msg) => { if (!setErr(el, errId, msg)) bad.push(el); };
+      chk(field('bq-name'), 'bq-name-e', v('name') ? '' : 'Please enter your name.');
+      chk(field('bq-email'), 'bq-email-e', !v('email') ? 'Please enter your work email.' : EMAIL_RE.test(v('email')) ? '' : 'Please enter a valid email address, like name@company.co.uk.');
+      chk(field('bq-company'), 'bq-company-e', v('company') ? '' : 'Please enter your company name.');
+      const ph = v('phone');
+      chk(field('bq-phone'), 'bq-phone-e', !ph || /^[+()\d\s-]{7,20}$/.test(ph) ? '' : 'Please enter a valid phone number, or leave it blank.');
+      chk(field('bq-size'), 'bq-size-e', v('teamSize') ? '' : 'Please choose how many people need support.');
+      const picked = [...form.querySelectorAll('input[name=interests]:checked')].map(i => i.value);
+      const helpErr = picked.length ? '' : 'Please choose at least one thing we can help with.';
+      field('bq-help-e').textContent = helpErr;
+      form.querySelector('.bq-help').toggleAttribute('data-invalid', !!helpErr);
+      if (helpErr) bad.push(form.querySelector('input[name=interests]'));
+      chk(field('bq-msg'), 'bq-msg-e', v('message').length >= 10 ? '' : v('message') ? 'Please tell us a little more (at least a sentence).' : 'Please tell us a little about what you need.');
+      return { ok: !bad.length, first: bad[0], picked };
+    };
+    form.addEventListener('input', () => { if (tried) validate(); });
+    form.addEventListener('change', () => { if (tried) validate(); });
+    const show = (cls, html) => { status.className = 'bq-status ' + cls; status.innerHTML = html; status.focus({ preventScroll: false }); };
+    const fallback = 'Please try again in a moment, or call our Littlehampton hub on <a href="tel:+441903726000">01903 726000</a>.';
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (busy) return;
+      tried = true;
+      const r = validate();
+      if (!r.ok) { status.className = 'bq-status'; status.textContent = ''; r.first && r.first.focus(); return; }
+      busy = true; btn.disabled = true; btn.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true');
+      status.className = 'bq-status'; status.textContent = '';
+      const el = form.elements;
+      const payload = {
+        name: el.name.value.trim(), email: el.email.value.trim(), company: el.company.value.trim(),
+        phone: el.phone.value.trim(), teamSize: el.teamSize.value, timeline: el.timeline.value,
+        interests: r.picked, message: el.message.value.trim(), website: el.website.value, page: location.pathname
+      };
+      try {
+        const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        let data = {}; try { data = await res.json(); } catch (_) {}
+        if (res.ok && data.ok === true) {
+          form.reset(); tried = false;
+          form.querySelectorAll('[aria-invalid]').forEach(x => x.setAttribute('aria-invalid', 'false'));
+          show('ok', '<b>Thanks — your enquiry has been sent.</b> Our team will be in touch.');
+        } else if (data.error === 'not_configured') {
+          show('bad', '<b>Sorry, our online form isn’t taking enquiries just yet.</b> Your details are still here. Please call our Littlehampton hub on <a href="tel:+441903726000">01903 726000</a> and we’ll help straight away.');
+        } else {
+          show('bad', '<b>Sorry, your enquiry wasn’t sent.</b> Your details are still here. ' + fallback);
+        }
+      } catch (_) {
+        show('bad', '<b>Sorry, your enquiry wasn’t sent.</b> Your details are still here. Please check your connection and try again, or call our Littlehampton hub on <a href="tel:+441903726000">01903 726000</a>.');
+      } finally {
+        busy = false; btn.disabled = false; btn.innerHTML = btnHTML; form.removeAttribute('aria-busy');
+      }
+    });
+  })();
   const net = document.querySelector('.hero-fig svg.net'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   const syncMotion = () => { if (!net) return; rm.matches ? (net.pauseAnimations(), net.setCurrentTime(1.2)) : net.unpauseAnimations(); };
   rm.addEventListener('change', syncMotion); syncMotion();
