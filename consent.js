@@ -3,7 +3,7 @@
    Until then (and after "Reject"), no analytics script is requested and no cookies are set.
    Set GA_ID to the GA4 measurement ID (G-XXXXXXXXXX). Empty = analytics off, banner is info-only. */
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-PYFXFZZL59';
   var KEY = 'itj-cookie-consent';      // 'granted' | 'denied', kept in local storage on this device
   var OLD_KEY = 'itj-privacy-notice-seen';
 
