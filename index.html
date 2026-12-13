@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IT Junkys | Technology Support &amp; IT Services</title>
-<meta name="claude:search" content="Homepage for IT Junkys, a technology support and IT services business. Visitors pick a category and a service in an interactive finder to see their next step, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
+<meta name="claude:search" content="Homepage for IT Junkys, a technology support and IT services business. Visitors pick a category and fill in a four-step repair request for their device and issues, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
 <meta name="description" content="IT Junkys helps with phone repairs, laptops, Wi-Fi, printers and office technology. Tell us what's wrong and we'll point you to the right next step.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,60 +120,97 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @media(max-width:900px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.trust ul{grid-template-columns:1fr;gap:16px}}
 
-/* finder */
-.finder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;position:relative;padding-bottom:22px;color:var(--slate)}
-.steps li:last-child{padding-bottom:0}
-.steps li::after{content:"";position:absolute;left:19px;top:42px;bottom:2px;width:2px;background:var(--line);border-radius:2px}
-.steps li:last-child::after{display:none}
-.steps .dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font:900 16px var(--head);color:var(--slate-l);transition:all .25s}
-.steps b{display:block;font:800 17px/1.3 var(--head);color:var(--navy);margin-top:2px}
-.steps small{font-size:14.5px;line-height:1.4}
-.steps li[data-state=current] .dot{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 5px var(--blue-t)}
-.steps li[data-state=done] .dot{background:var(--blue);border-color:var(--blue);color:#fff}
-.steps li[data-state=done]::after{background:var(--blue)}
-.steps li[data-state=done] .dot .n{display:none}
-.steps .dot .ck{display:none;width:18px;height:18px;stroke-width:3}
-.steps li[data-state=done] .dot .ck{display:block}
-.steps .val{display:block;color:var(--blue);font-weight:700;font-size:14.5px}
-
-.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,40px);box-shadow:var(--shadow)}
-.panel fieldset{border:0;margin:0;padding:0}
-.panel legend,.panel label.lbl{font:800 18px var(--head);color:var(--navy);padding:0;margin-bottom:14px;display:block}
-.panel legend span,.panel label.lbl span{color:var(--slate);font:600 14px var(--body);margin-left:6px}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cat{position:relative}
-.cat input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.cat label{display:flex;flex-direction:column;gap:12px;height:100%;padding:18px;border:2px solid var(--line);border-radius:var(--r-md);cursor:pointer;font:800 16px/1.25 var(--head);color:var(--navy);transition:border-color .2s,background .2s,box-shadow .2s}
-.cat .ic{width:44px;height:44px;border-radius:13px;background:var(--ice);color:var(--navy);display:grid;place-items:center;transition:all .2s}
-.cat label:hover{border-color:#BFCBFF}
-.cat input:checked+label{border-color:var(--blue);background:var(--blue-t);box-shadow:0 8px 20px -12px rgba(59,93,255,.6)}
-.cat input:checked+label .ic{background:var(--blue);color:#fff}
-.cat input:focus-visible+label{outline:3px solid var(--blue);outline-offset:3px}
-@media(max-width:560px){.cats{grid-template-columns:1fr}.cat label{flex-direction:row;align-items:center;padding:14px 16px}}
-.field{margin-top:28px}
-.sel{position:relative}
-.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 48px 0 18px;border:2px solid var(--line);border-radius:var(--r-sm);font:600 16px var(--body);color:var(--navy);background:#fff;cursor:pointer;transition:border-color .2s}
-.sel select:hover:not(:disabled){border-color:#BFCBFF}
-.sel select:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t)}
-.sel select:disabled{background:var(--ice);color:var(--slate-l);cursor:not-allowed}
-.sel svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--slate)}
-.hint{font-size:14.5px;color:var(--slate);margin-top:10px}
-.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
-.btn:disabled{background:#C7D0E0;box-shadow:none;cursor:not-allowed;transform:none}
-.status{font-size:14.5px;color:var(--slate)}
-.result{display:none;margin-top:28px;border-radius:var(--r-md);background:var(--navy);color:#E2E8F0;padding:clamp(20px,3vw,30px)}
-.result.show{display:block;animation:rise .35s ease-out}
-.result h3{color:#fff;font-size:22px;margin-bottom:14px}
-.result dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px;font-size:15.5px}
-.result dt{color:var(--slate-l)}
-.result dd{margin:0;color:#fff;font-weight:700}
-.result p{color:#CBD5E1;font-size:16px;max-width:60ch}
-.result .row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
-.result .again{background:none;border:0;color:#C7D2FE;font:700 15px var(--body);cursor:pointer;padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.finder{grid-template-columns:1fr}.steps{display:none}}
+/* repair request flows */
+.rf-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.rf-tab{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border:2px solid var(--line);border-radius:var(--r-md);background:#fff;cursor:pointer;font:800 17px/1.2 var(--head);color:var(--navy);transition:border-color .2s,background .2s,box-shadow .2s}
+.rf-tab small{display:block;font:600 13.5px/1.35 var(--body);color:var(--slate);margin-top:3px}
+.rf-tab .ic{width:46px;height:46px;border-radius:14px;background:var(--ice);display:grid;place-items:center;flex:none;transition:all .2s}
+.rf-tab:hover{border-color:#BFCBFF}
+.rf-tab[aria-selected=true]{border-color:var(--blue);background:var(--blue-t);box-shadow:0 8px 20px -12px rgba(59,93,255,.6)}
+.rf-tab[aria-selected=true] .ic{background:var(--blue);color:#fff}
+@media(max-width:720px){.rf-tabs{grid-template-columns:1fr;gap:8px}.rf-tab{padding:12px 14px}.rf-tab small{display:none}.rf-tab .ic{width:40px;height:40px}}
+.rf-panel[hidden],.rf-stepper[hidden],.rf-panel form[hidden]{display:none}
+.rf-stepper{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:s}
+.rf-stepper button{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:8px;padding:10px 4px 0;border-top:4px solid var(--line);font:700 14.5px/1.3 var(--body);color:var(--slate-l);cursor:default}
+.rf-stepper button b{font:800 13px var(--body);color:inherit}
+.rf-stepper li[data-state=done] button{border-color:var(--blue);color:var(--navy);cursor:pointer}
+.rf-stepper li[data-state=done] button:hover{color:var(--blue)}
+.rf-stepper li[data-state=current] button{border-color:var(--blue);color:var(--blue)}
+.rf-stepper button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+@media(max-width:560px){.rf-stepper span{display:none}.rf-stepper li[data-state=current] span{display:block}.rf-stepper{grid-template-columns:repeat(4,auto);justify-content:stretch}}
+.rf-step[hidden]{display:none}
+.rf-step h3{font-size:clamp(22px,2.4vw,26px);margin-bottom:6px;outline:none}
+.rf-step>p.sub{color:var(--slate);font-size:16px;margin-bottom:22px}
+.rf-f{border:0;margin:0 0 22px;padding:0;min-width:0}
+.rf-f legend,.rf-lbl{display:block;font:800 16px var(--head);color:var(--navy);margin-bottom:10px;padding:0}
+.rf-lbl small,.rf-f legend small{font:600 14px var(--body);color:var(--slate);margin-left:6px}
+.rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+@media(max-width:640px){.rf-grid{grid-template-columns:1fr}}
+.rf-in{width:100%;min-height:54px;padding:12px 16px;border:2px solid var(--line);border-radius:var(--r-sm);font:600 16px var(--body);color:var(--navy);background:#fff;transition:border-color .2s}
+textarea.rf-in{min-height:96px;resize:vertical;line-height:1.5}
+select.rf-in{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.rf-in:hover:not(:disabled){border-color:#BFCBFF}
+.rf-in:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t)}
+.rf-in:disabled{background:var(--ice);color:var(--slate-l);cursor:not-allowed}
+.rf-in[aria-invalid=true]{border-color:#DC2626}
+.rf-in+.rf-in{margin-top:10px}
+.rf-err{color:#B91C1C;font:700 14px var(--body);margin-top:8px}
+.rf-err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:2px solid var(--line);border-radius:999px;font:700 15.5px var(--body);color:var(--navy);background:#fff;transition:all .15s}
+.chip span::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid var(--slate-l);flex:none;transition:all .15s}
+.chip input[type=radio]+span::before{border-radius:50%}
+.chip:hover span{border-color:#BFCBFF}
+.chip input:checked+span{border-color:var(--blue);background:var(--blue-t)}
+.chip input:checked+span::before{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--blue)}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.rf-issues{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.rf-issues{grid-template-columns:1fr}}
+.rf-break{background:var(--ice);border:1px solid var(--line);border-radius:var(--r-md);padding:20px}
+.rf-break h4{margin:0 0 4px;font:800 17px var(--head);color:var(--navy)}
+.rf-count{color:var(--blue);font-weight:700;font-size:14.5px}
+.rf-break ul,.rf-rv ul{list-style:none;margin:12px 0 0;padding:0}
+.rf-break li,.rf-rv li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.rf-break li .st,.rf-rv li .st{text-align:right;flex:none;max-width:55%}
+.st b{font:800 16px var(--head);color:var(--navy)}
+.st .q{display:inline-block;font:700 13px var(--body);color:#8A5A00;background:#FFF7E6;border-radius:999px;padding:3px 10px}
+.st small{display:block;font-size:12.5px;color:var(--slate);line-height:1.35}
+.rf-empty{color:var(--slate);font-size:15px;margin-top:10px}
+.rf-note{font-size:13.5px;color:var(--slate);margin-top:12px;line-height:1.45}
+.rf-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.rf-actions .btn-o{min-height:50px}
+.rf-actions .grow{flex:1}
+.rf-rv{display:grid;gap:14px}
+.rf-rv section{border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px}
+.rf-rv header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rf-rv h4{margin:0;font:800 17px var(--head)}
+.rf-rv .edit{background:none;border:0;color:var(--blue);font:700 15px var(--body);cursor:pointer;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.rf-rv dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:12px 0 0;font-size:15.5px}
+.rf-rv dt{color:var(--slate)}
+.rf-rv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.rf-done{text-align:left}
+.rf-done .tick{width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+.rf-done h3{font-size:26px;margin-bottom:10px;outline:none}
+.rf-done p{color:var(--slate);max-width:62ch}
+.rf-done .warn{margin-top:14px;background:#FFF7E6;border:1px solid #F3D19B;color:#6B4500;border-radius:14px;padding:14px 16px;font-size:15.5px}
+.rf-done .tels{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.rf-done .tels a{display:inline-flex;flex-direction:column;padding:10px 16px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:var(--navy);font:800 16px var(--head)}
+.rf-done .tels a small{font:600 13px var(--body);color:var(--slate)}
+.rf-done .tels a:hover{border-color:var(--blue)}
+.rf-done pre{white-space:pre-wrap;background:var(--ice);border:1px solid var(--line);border-radius:14px;padding:16px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--navy);margin:16px 0 0;max-height:280px;overflow:auto}
+/* social */
+.social{display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;text-decoration:none;font:700 15px var(--body);transition:background .2s,border-color .2s}
+.social svg{width:22px;height:22px;flex:none}
+.contact-social{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.contact-social b{font:800 17px var(--head)}
+.contact-social .social a{border:2px solid var(--line);color:var(--navy);background:#fff}
+.contact-social .social a:hover{border-color:var(--blue);color:var(--blue)}
+.foot .social{margin-top:22px}
+.foot .social a{border:1px solid rgba(255,255,255,.16);color:#E2E8F0}
+.foot .social a:hover{background:rgba(255,255,255,.08);color:#fff}
 
 /* category cards */
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -326,7 +363,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
 </svg>
 
-<div class="ann" role="note">Help with phones, laptops, Wi-Fi and office tech from our Littlehampton, Rustington and Worthing hubs. <a href="#finder">Find the right service</a></div>
+<div class="ann" role="note">Help with phones, laptops, Wi-Fi and office tech from our Littlehampton, Rustington and Worthing hubs. <a href="#finder">Start a repair request</a></div>
 
 <header class="hdr" id="top">
   <div class="wrap">
@@ -335,9 +372,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <small>Technology Support &amp; IT Services</small>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#mobile">Mobile Phone</a>
-      <a href="#laptop">Laptop &amp; IT Gadgets</a>
-      <a href="#home-office">Home &amp; Office</a>
+      <a href="#repair-mobile">Mobile Phone</a>
+      <a href="#repair-laptop">Laptop &amp; IT Gadgets</a>
+      <a href="#repair-home">Home &amp; Office</a>
       <a href="#how">How it works</a>
       <a class="btn btn-p" href="#finder">Book a service</a>
     </nav>
@@ -384,51 +421,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </section>
 
 <section class="sec ice" id="finder" aria-labelledby="finder-h">
-  <div class="wrap finder">
-    <div>
+  <div class="wrap">
+    <div class="sec-head">
       <h2 id="finder-h">What can we help with?</h2>
-      <p class="lede">Answer two quick questions and we’ll show you the best next step for your device or setup.</p>
-      <ol class="steps" id="steps" aria-label="Progress">
-        <li data-step="1" data-state="current"><span class="dot"><span class="n">1</span><svg class="i ck"><use href="#i-check"/></svg></span><div><b>Choose a category</b><small class="val" data-val></small></div></li>
-        <li data-step="2" data-state="todo"><span class="dot"><span class="n">2</span><svg class="i ck"><use href="#i-check"/></svg></span><div><b>Choose a service</b><small class="val" data-val></small></div></li>
-        <li data-step="3" data-state="todo"><span class="dot"><span class="n">3</span><svg class="i ck"><use href="#i-check"/></svg></span><div><b>Get your next step</b><small>We’ll point you to the right person</small></div></li>
-      </ol>
+      <p class="lede">Choose a category, tell us about your device and what’s wrong, and we’ll put your repair request together in four short steps.</p>
     </div>
-
-    <form class="panel" id="finderForm" novalidate>
-      <fieldset>
-        <legend>1. What needs help? <span>Choose one</span></legend>
-        <div class="cats" id="cats"></div>
-      </fieldset>
-
-      <div class="field">
-        <label class="lbl" for="service">2. What’s going on? <span id="svcHint">Choose a category first</span></label>
-        <div class="sel">
-          <select id="service" name="service" disabled aria-describedby="svcHint">
-            <option value="">Select a service</option>
-          </select>
-          <svg class="i"><use href="#i-chev"/></svg>
-        </div>
-      </div>
-
-      <div class="submit-row">
-        <button class="btn btn-p" type="submit" id="go" disabled>Show my next step <svg class="i"><use href="#i-arrow"/></svg></button>
-        <p class="status" id="status" aria-live="polite" role="status">Step 1 of 3: choose a category.</p>
-      </div>
-
-      <div class="result" id="result" tabindex="-1" aria-labelledby="resH">
-        <h3 id="resH">Here’s your next step</h3>
-        <dl>
-          <dt>Category</dt><dd id="rCat"></dd>
-          <dt>Service</dt><dd id="rSvc"></dd>
-        </dl>
-        <p id="rTip"></p>
-        <div class="row">
-          <a class="btn btn-w" href="#contact">Contact IT Junkys <svg class="i"><use href="#i-arrow"/></svg></a>
-          <button class="again" type="button" id="again">Start again</button>
-        </div>
-      </div>
-    </form>
+    <div class="rf-tabs" role="tablist" aria-label="Repair category" id="rfTabs"></div>
+    <div class="panel" id="rfPanels"></div>
+    <p class="sr" aria-live="polite" role="status" id="rfStatus"></p>
   </div>
 </section>
 
@@ -436,7 +436,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <div class="wrap">
     <div class="sec-head">
       <h2 id="svc-h">Three ways we can help</h2>
-      <p class="lede">Pick the area that fits and we’ll take you straight to the right options in the service finder.</p>
+      <p class="lede">Pick the area that fits and we’ll take you straight to the right repair request form.</p>
     </div>
     <div class="cards3">
       <article class="svc" id="mobile">
@@ -445,7 +445,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
           <h3>Mobile Phone</h3>
           <p>Screens, batteries, charging faults and setting up a new phone without losing what matters.</p>
           <ul><li>Screen &amp; battery</li><li>Charging</li><li>Data transfer</li></ul>
-          <a class="tlink" href="#finder" data-pick="mobile">Find phone help <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="tlink" href="#repair-mobile">Start a phone repair request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="svc" id="laptop">
@@ -454,7 +454,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
           <h3>Laptop &amp; IT Gadgets</h3>
           <p>Troubleshooting, slow performance, upgrades and accessories, plus help backing up your files.</p>
           <ul><li>Troubleshooting</li><li>Performance</li><li>Backup</li></ul>
-          <a class="tlink" href="#finder" data-pick="laptop">Find laptop help <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="tlink" href="#repair-laptop">Start a laptop or gadget request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="svc" id="home-office">
@@ -463,7 +463,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
           <h3>Home &amp; Office</h3>
           <p>Printers, Wi-Fi and networks, office equipment and smart home devices that won’t connect.</p>
           <ul><li>Printers</li><li>Wi-Fi</li><li>Smart home</li></ul>
-          <a class="tlink" href="#finder" data-pick="home">Find home &amp; office help <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="tlink" href="#repair-home">Start a home &amp; office request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -528,7 +528,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <div class="wrap">
     <div class="sec-head">
       <h2 id="req-h">Common support requests</h2>
-      <p class="lede">Some of the things people most often bring to us. Tap one to jump straight into the service finder.</p>
+      <p class="lede">Some of the things people most often bring to us. Tap one to start a request with it already selected.</p>
     </div>
     <div class="req" id="reqs"></div>
   </div>
@@ -541,12 +541,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <p class="lede">Simple from the first question to the moment your tech is working again.</p>
     </div>
     <ol class="flow">
-      <li><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><h3>Tell us what’s wrong</h3><p>Use the service finder, call your nearest hub or drop in. A rough description is fine.</p></li>
+      <li><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><h3>Tell us what’s wrong</h3><p>Fill in a repair request, call your nearest hub or drop in. A rough description is fine.</p></li>
       <li><span class="ic"><svg class="i"><use href="#i-tool"/></svg></span><h3>We take a proper look</h3><p>A technician checks the problem first, then explains what they found and your options.</p></li>
       <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><h3>You decide, we sort it</h3><p>Once you’re happy with the plan, we get on with it and walk you through anything new.</p></li>
     </ol>
     <div class="after">
-      <a class="btn btn-p" href="#finder">Start with the service finder <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-p" href="#finder">Start a repair request <svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="tlink" href="#contact">Or find your nearest hub <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -564,6 +564,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Worthing Hub</h3><address>17 Goring Road, Worthing BN12</address><a class="tel" href="tel:+441903245000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 245000</a></div>
     </div>
     <p class="open"><span><b>Open</b> Monday to Saturday</span><span class="ph">Placeholder: add opening hours, email and WhatsApp</span></p>
+    <div class="contact-social" data-social-wrap><b>Follow us</b><div class="social" data-social></div></div>
   </div>
 </section>
 
@@ -578,15 +579,16 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
         <div class="foot-cta">
           <b>Need a hand with your tech?</b>
           <p>Tell us what’s going on and we’ll point you to the right help.</p>
-          <a class="btn btn-p" href="#finder">Use the service finder <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-p" href="#finder">Start a repair request <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
+        <div class="social" data-social aria-label="IT Junkys on social media"></div>
       </div>
       <details class="fgroup">
         <summary>Services <svg class="i"><use href="#i-chev"/></svg></summary>
         <ul>
-          <li><a href="#mobile">Mobile Phone</a></li>
-          <li><a href="#laptop">Laptop &amp; IT Gadgets</a></li>
-          <li><a href="#home-office">Home &amp; Office</a></li>
+          <li><a href="#repair-mobile">Mobile Phone repairs</a></li>
+          <li><a href="#repair-laptop">Laptop &amp; IT Gadgets</a></li>
+          <li><a href="#repair-home">Home &amp; Office</a></li>
           <li><a href="#business">Business IT Solutions</a></li>
           <li><a href="https://www.reshapio.com/" target="_blank" rel="noopener noreferrer">AI &amp; automation by Reshapio<span class="sr"> (opens in a new tab)</span></a></li>
         </ul>
@@ -595,7 +597,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
         <summary>Help &amp; Information <svg class="i"><use href="#i-chev"/></svg></summary>
         <ul>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#finder">Service finder</a></li>
+          <li><a href="#finder">Repair request</a></li>
           <li><a href="#requests">Common support requests</a></li>
           <li><a href="#contact">Our hubs &amp; contact</a></li>
         </ul>
@@ -610,119 +612,424 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 <script>
 {
-  /* ---------- Data ---------- */
-  const CATS = {
-    mobile: {
-      name: 'Mobile Phone', icon: 'i-phone',
-      services: ['Screen or battery repair','Charging or power issue','Phone setup or data transfer','Camera, sound or button issue','Something else'],
-      tip: 'Bring your phone into your nearest hub, or call ahead so we know what to expect. If you can, back up your photos and messages and remember your passcode, as we may need it to test the phone after the work.'
-    },
-    laptop: {
-      name: 'Laptop & IT Gadgets', icon: 'i-laptop',
-      services: ['Laptop or computer troubleshooting','Software or performance help','Setup, upgrade or accessory help','Data backup or recovery','Something else'],
-      tip: 'Get in touch and tell us the make and model, plus what happens when the problem appears. Bring the charger with you if you visit, and let us know if there are files you can’t lose.'
-    },
-    home: {
-      name: 'Home & Office', icon: 'i-office',
-      services: ['Printer setup or troubleshooting','Wi-Fi or network problem','Office equipment setup','Smart home or device connection','Something else'],
-      tip: 'Call your nearest hub to talk it through. Note the make and model of the equipment and your internet provider, so our technician can work out the best way to help.'
-    }
+  /* ---------- Settings: edit these when details change ---------- */
+  const SOCIAL = {
+    facebook: 'https://www.facebook.com/profile.php?id=61597455902958',
+    instagram: 'https://www.instagram.com/itjunkys/',
+    linkedin: '' // add the LinkedIn Company Page URL here once it exists
   };
-  const REQS = [
-    {tag:'Mobile Phone', title:'Phone repair & setup', text:'Broken screens, tired batteries and new phones that need setting up.', cat:'mobile', items:[0,1,2]},
-    {tag:'Laptop & IT Gadgets', title:'Laptop support', text:'Slow, noisy or misbehaving computers, and files you want kept safe.', cat:'laptop', items:[0,1,3]},
-    {tag:'Home & Office', title:'Printer & Wi-Fi support', text:'Printers that won’t print and Wi-Fi that drops out where you need it.', cat:'home', items:[0,1,3]}
+  const HUBS = [
+    {name:'Littlehampton', tel:'+441903726000', show:'01903 726000'},
+    {name:'Rustington', tel:'+441903730150', show:'01903 730150'},
+    {name:'Worthing', tel:'+441903245000', show:'01903 245000'}
   ];
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Finder ---------- */
-  const form = $('#finderForm'), sel = $('#service'), go = $('#go'), status = $('#status'),
-        result = $('#result'), hint = $('#svcHint'), steps = [...document.querySelectorAll('#steps li')];
-
-  $('#cats').innerHTML = Object.entries(CATS).map(([k,c]) =>
-    `<div class="cat"><input type="radio" name="cat" id="cat-${k}" value="${k}"><label for="cat-${k}"><span class="ic"><svg class="i"><use href="#${c.icon}"/></svg></span>${esc(c.name)}</label></div>`
-  ).join('');
-
-  const setStep = (n, vals = []) => steps.forEach((li, i) => {
-    li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
-    const v = li.querySelector('[data-val]'); if (v) v.textContent = vals[i] || '';
-  });
-
-  const chooseCat = (key, announce = true) => {
-    const c = CATS[key]; if (!c) return;
-    sel.innerHTML = '<option value="">Select a service</option>' + c.services.map(s => `<option>${esc(s)}</option>`).join('');
-    sel.disabled = false; go.disabled = true;
-    hint.textContent = 'Options for ' + c.name;
-    result.classList.remove('show');
-    setStep(2, [c.name]);
-    if (announce) status.textContent = `${c.name} selected. Step 2 of 3: choose a service.`;
+  /* ---------- Social links ---------- */
+  const SOCIAL_ICONS = {
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>'
   };
+  const SOCIAL_NAMES = {facebook:'Facebook', instagram:'Instagram', linkedin:'LinkedIn'};
+  const socialHtml = Object.entries(SOCIAL).filter(([, url]) => url).map(([k, url]) =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${SOCIAL_ICONS[k]}${SOCIAL_NAMES[k]}<span class="sr"> (opens in a new tab)</span></a>`).join('');
+  document.querySelectorAll('[data-social]').forEach(el => { el.innerHTML = socialHtml; if (!socialHtml) el.closest('[data-social-wrap]')?.remove(); });
 
-  form.addEventListener('change', e => {
-    if (e.target.name === 'cat') chooseCat(e.target.value);
-    if (e.target === sel) {
-      const c = CATS[form.cat.value];
-      if (sel.value) {
-        go.disabled = false; setStep(3, [c.name, sel.value]);
-        status.textContent = `${sel.value} selected. Step 3 of 3: press “Show my next step”.`;
-      } else {
-        go.disabled = true; setStep(2, [c.name]);
-        status.textContent = 'Step 2 of 3: choose a service.';
-      }
-      result.classList.remove('show');
+  /* ---------- Repair flow data ---------- */
+  const IP = ['iPhone 17 Pro Max','iPhone 17 Pro','iPhone Air','iPhone 17','iPhone 16e','iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16 Plus','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15 Plus','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14 Plus','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13','iPhone 13 mini','iPhone 12 Pro Max','iPhone 12 Pro','iPhone 12','iPhone 12 mini','iPhone 11 Pro Max','iPhone 11 Pro','iPhone 11','iPhone SE (3rd gen)','iPhone SE (2nd gen)'];
+  const FLOWS = {
+    mobile: {
+      name:'Mobile Phone', icon:'i-phone', hint:'Screens, batteries, charging and more', noun:'phone',
+      s1:{title:'Choose your phone', sub:'Pick the make and model. If yours isn’t listed, type it in.'},
+      brands: () => ['Apple','Samsung','Google','OnePlus','Motorola','Xiaomi','Oppo','Other'],
+      models: (t, b) => ({
+        Apple: IP,
+        Samsung: ['Galaxy S25 Ultra','Galaxy S25+','Galaxy S25','Galaxy S24 Ultra','Galaxy S24+','Galaxy S24','Galaxy S24 FE','Galaxy S23 Ultra','Galaxy S23','Galaxy Z Fold6','Galaxy Z Flip6','Galaxy A56','Galaxy A55','Galaxy A36','Galaxy A35','Galaxy A16','Galaxy A15'],
+        Google: ['Pixel 10 Pro XL','Pixel 10 Pro','Pixel 10','Pixel 9a','Pixel 9 Pro XL','Pixel 9 Pro','Pixel 9','Pixel 8a','Pixel 8 Pro','Pixel 8','Pixel 7a']
+      })[b] || null,
+      modelRequired: true,
+      issues: ['Screen damage','Battery','Charging port','Camera','Speaker or microphone','Buttons','Water damage','Software','Other'],
+      // Competitor reference rates: { 'Model name': { 'Issue': {amt:'£…', what:'…'} } }. None supplied yet.
+      ref: {}
+    },
+    laptop: {
+      name:'Laptop & IT Gadgets', icon:'i-laptop', hint:'Laptops, desktops, tablets, monitors', noun:'device',
+      s1:{title:'Choose your device', sub:'Tell us what it is, the make and the model. Type the model in if it isn’t listed.'},
+      types: ['Laptop','Desktop','Tablet','Monitor','Other IT gadget'],
+      brands: t => ({
+        'Laptop':['Apple','Dell','HP','Lenovo','Asus','Acer','Microsoft Surface','Samsung','MSI','Other'],
+        'Desktop':['Apple','Dell','HP','Lenovo','Asus','Acer','Custom build','Other'],
+        'Tablet':['Apple','Samsung','Microsoft Surface','Lenovo','Amazon','Other'],
+        'Monitor':['Dell','HP','LG','Samsung','Asus','AOC','BenQ','Philips','Other'],
+        'Other IT gadget':['Apple','Samsung','Google','Amazon','Sony','Logitech','Other']
+      })[t] || null,
+      models: (t, b) => t === 'Laptop' && b === 'Apple'
+        ? ['MacBook Pro 13-inch M1/M2 (A2338)','MacBook Air 15-inch M2/M3/M4 (A3241)','MacBook Air 13-inch','MacBook Pro 14-inch','MacBook Pro 16-inch','Older MacBook'] : null,
+      modelRequired: true,
+      issues: ['Broken screen','Battery or charging issue','Keyboard or trackpad','Liquid damage','Software or performance','Data recovery','Wi-Fi or connectivity','Other'],
+      ref: {
+        'MacBook Pro 13-inch M1/M2 (A2338)': {'Battery or charging issue':{amt:'£149', what:'battery replacement'}, 'Broken screen':{amt:'£349', what:'screen replacement'}},
+        'MacBook Air 15-inch M2/M3/M4 (A3241)': {'Battery or charging issue':{amt:'£149', what:'battery replacement'}}
+      },
+      refWhen: s => s.type === 'Laptop' && s.brand === 'Apple'
+    },
+    home: {
+      name:'Home & Office', icon:'i-office', hint:'Printers, Wi-Fi, networks, office kit', noun:'equipment',
+      s1:{title:'Choose your equipment', sub:'Tell us what needs help and who makes it. The model is helpful but optional.'},
+      types: ['Printer','Wi-Fi / router','Network','Desktop','Monitor','Office phone','Other'],
+      brands: t => ({
+        'Printer':['HP','Canon','Epson','Brother','Xerox','Kyocera','Lexmark','Other'],
+        'Wi-Fi / router':['BT','Sky','Virgin Media','TP-Link','Netgear','Asus','Google Nest','Eero','Other'],
+        'Network':['TP-Link','Netgear','Ubiquiti','Cisco','DrayTek','Other'],
+        'Desktop':['Dell','HP','Lenovo','Apple','Acer','Other'],
+        'Monitor':['Dell','HP','LG','Samsung','Other'],
+        'Office phone':['BT','Yealink','Cisco','Poly','Gigaset','Panasonic','Other'],
+        'Other':['Other']
+      })[t] || null,
+      models: () => null,
+      modelRequired: false,
+      issues: ['Printer setup or fault','Paper jam or print quality','Wi-Fi coverage','Router setup','Network connection','Device setup','Email or software','Other'],
+      ref: {}
     }
-  });
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const c = CATS[form.cat.value];
-    if (!c) { status.textContent = 'Please choose a category first.'; return; }
-    if (!sel.value) { status.textContent = 'Please choose a service.'; sel.focus(); return; }
-    $('#rCat').textContent = c.name;
-    $('#rSvc').textContent = sel.value;
-    $('#rTip').textContent = sel.value === 'Something else'
-      ? 'No problem. Contact your nearest hub and describe what’s happening in your own words, and we’ll tell you how we can help.'
-      : c.tip;
-    result.classList.add('show');
-    steps.forEach(li => li.dataset.state = 'done');
-    status.textContent = `Your next step for ${sel.value} is shown below.`;
-    result.focus({preventScroll:true});
-    result.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  });
-
-  $('#again').addEventListener('click', () => {
-    form.reset(); sel.innerHTML = '<option value="">Select a service</option>';
-    sel.disabled = true; go.disabled = true; hint.textContent = 'Choose a category first';
-    result.classList.remove('show'); setStep(1);
-    status.textContent = 'Finder reset. Step 1 of 3: choose a category.';
-    document.querySelector('#cat-mobile').focus();
-  });
-
-  /* Preselect from cards and request lists */
-  const preselect = (key, service) => {
-    const r = document.getElementById('cat-' + key); if (!r) return;
-    r.checked = true; chooseCat(key, false);
-    if (service) { sel.value = service; sel.dispatchEvent(new Event('change', {bubbles:true})); }
-    else status.textContent = `${CATS[key].name} selected. Step 2 of 3: choose a service.`;
-    setTimeout(() => (service ? go : sel).focus({preventScroll:true}), 450);
   };
-  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => preselect(a.dataset.pick)));
+  const STEPS = ['Device','What’s wrong','Your details','Review'];
+  const CONTACT = ['Phone call','Email','Text message','WhatsApp'];
 
+  /* ---------- Build tabs and panels ---------- */
+  const tabs = $('#rfTabs'), panels = $('#rfPanels'), live = $('#rfStatus');
+  tabs.innerHTML = Object.entries(FLOWS).map(([k, f], i) =>
+    `<button class="rf-tab" role="tab" id="tab-${k}" aria-controls="rf-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-k="${k}"><span class="ic"><svg class="i"><use href="#${f.icon}"/></svg></span><span>${esc(f.name)}<small>${esc(f.hint)}</small></span></button>`).join('');
+
+  const opts = (list, ph) => `<option value="">${esc(ph)}</option>` + list.map(v => `<option>${esc(v)}</option>`).join('');
+
+  const build = (k, f) => `
+  <div class="rf-panel" id="rf-${k}" role="tabpanel" aria-labelledby="tab-${k}" data-k="${k}" data-step="1" data-max="1" ${k === 'mobile' ? '' : 'hidden'}>
+    <ol class="rf-stepper" aria-label="Request progress">${STEPS.map((s, i) =>
+      `<li data-state="${i ? 'todo' : 'current'}"><button type="button" data-go="${i + 1}"><b>Step ${i + 1}</b><span>${s}</span></button></li>`).join('')}</ol>
+    <form novalidate>
+      <div class="rf-step" data-s="1">
+        <h3 tabindex="-1">${esc(f.s1.title)}</h3><p class="sub">${esc(f.s1.sub)}</p>
+        ${f.types ? `<fieldset class="rf-f" data-req="type"><legend>Type of ${f.noun}</legend><div class="chips">${f.types.map(t =>
+          `<label class="chip"><input type="radio" name="type" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div><p class="rf-err" id="${k}-type-err"></p></fieldset>` : ''}
+        <div class="rf-grid">
+          <div>
+            <label class="rf-lbl" for="${k}-brand">Brand</label>
+            <select class="rf-in" id="${k}-brand" name="brand" aria-describedby="${k}-brand-err" ${f.types ? 'disabled' : ''}>${f.types ? opts([], 'Choose a type first') : opts(f.brands(), 'Select a brand')}</select>
+            <input class="rf-in" id="${k}-brandText" name="brandText" placeholder="Type the brand" aria-label="Brand name" aria-describedby="${k}-brand-err" hidden>
+            <p class="rf-err" id="${k}-brand-err"></p>
+          </div>
+          <div>
+            <label class="rf-lbl" for="${k}-model" data-mlbl>Model${f.modelRequired ? '' : '<small>If you know it</small>'}</label>
+            <select class="rf-in" id="${k}-model" name="model" aria-describedby="${k}-model-err" hidden></select>
+            <input class="rf-in" id="${k}-modelText" name="modelText" placeholder="${f.modelRequired ? 'Type the model, e.g. from the label or settings' : 'Model name or number'}" aria-label="Model name" aria-describedby="${k}-model-err">
+            <p class="rf-err" id="${k}-model-err"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rf-step" data-s="2" hidden>
+        <h3 tabindex="-1">Choose what’s wrong</h3><p class="sub">Select everything that applies. You’ll see the price status for each one straight away.</p>
+        <div class="rf-issues">
+          <div>
+            <fieldset class="rf-f"><legend>Issues<small>Choose one or more</small></legend>
+              <div class="chips">${f.issues.map(s => `<label class="chip"><input type="checkbox" name="issue" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}</div>
+              <p class="rf-err" id="${k}-issue-err"></p>
+            </fieldset>
+            <div class="rf-f" data-other hidden>
+              <label class="rf-lbl" for="${k}-other">Describe the other problem</label>
+              <textarea class="rf-in" id="${k}-other" name="other" aria-describedby="${k}-other-err"></textarea>
+              <p class="rf-err" id="${k}-other-err"></p>
+            </div>
+            <div class="rf-f">
+              <label class="rf-lbl" for="${k}-notes">Anything else we should know?<small>Optional</small></label>
+              <textarea class="rf-in" id="${k}-notes" name="notes" placeholder="For example, when it started or what you’ve already tried"></textarea>
+            </div>
+          </div>
+          <aside class="rf-break" aria-label="Selected issues and pricing"><h4>Your selection</h4><p class="rf-count" data-count>No issues selected yet</p><ul data-break></ul><p class="rf-note" data-refnote hidden>Prices marked “competitor reference” are iSmash reference rates, not IT Junkys quotes. We’ll confirm your price after checking your ${f.noun}.</p></aside>
+        </div>
+      </div>
+
+      <div class="rf-step" data-s="3" hidden>
+        <h3 tabindex="-1">Your details</h3><p class="sub">So we can get back to you about your request.</p>
+        <div class="rf-grid">
+          <div><label class="rf-lbl" for="${k}-name">Full name</label><input class="rf-in" id="${k}-name" name="name" autocomplete="name" aria-describedby="${k}-name-err"><p class="rf-err" id="${k}-name-err"></p></div>
+          <div><label class="rf-lbl" for="${k}-email">Email</label><input class="rf-in" id="${k}-email" name="email" type="email" autocomplete="email" aria-describedby="${k}-email-err"><p class="rf-err" id="${k}-email-err"></p></div>
+          <div><label class="rf-lbl" for="${k}-phone">Phone number</label><input class="rf-in" id="${k}-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="${k}-phone-err"><p class="rf-err" id="${k}-phone-err"></p></div>
+        </div>
+        <fieldset class="rf-f" style="margin-top:22px"><legend>Preferred contact method</legend>
+          <div class="chips">${CONTACT.map(c => `<label class="chip"><input type="radio" name="contact" value="${esc(c)}"><span>${esc(c)}</span></label>`).join('')}</div>
+          <p class="rf-err" id="${k}-contact-err"></p>
+        </fieldset>
+      </div>
+
+      <div class="rf-step" data-s="4" hidden>
+        <h3 tabindex="-1">Review your request</h3><p class="sub">Check everything looks right. You can edit any section.</p>
+        <div class="rf-rv" data-review></div>
+      </div>
+
+      <div class="rf-actions">
+        <button type="button" class="btn btn-o" data-back hidden>Back</button>
+        <span class="grow"></span>
+        <button type="submit" class="btn btn-p" data-next>Continue <svg class="i"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+    <div class="rf-done" data-done hidden></div>
+  </div>`;
+  panels.innerHTML = Object.entries(FLOWS).map(([k, f]) => build(k, f)).join('');
+
+  /* ---------- Helpers ---------- */
+  const read = p => {
+    const fm = p.querySelector('form'), f = FLOWS[p.dataset.k];
+    const v = n => (fm.elements[n]?.value || '').trim();
+    const brand = v('brand') === 'Other' ? v('brandText') : v('brand');
+    const model = fm.elements.model.hidden || v('model') === '__other' ? v('modelText') : v('model');
+    const type = f.types ? (fm.querySelector('input[name=type]:checked')?.value || '') : '';
+    return {
+      k: p.dataset.k, type, brand, model, brandRaw: v('brand'),
+      issues: [...fm.querySelectorAll('input[name=issue]:checked')].map(i => i.value),
+      other: v('other'), notes: v('notes'), name: v('name'), email: v('email'), phone: v('phone'),
+      contact: fm.querySelector('input[name=contact]:checked')?.value || ''
+    };
+  };
+  const priceOf = (s, issue) => {
+    const f = FLOWS[s.k];
+    if (f.refWhen && !f.refWhen(s)) return null;
+    return f.ref[s.model]?.[issue] || null;
+  };
+  const statusHtml = (s, issue) => {
+    const p = priceOf(s, issue);
+    return p ? `<b>${esc(p.amt)}</b><small>${esc(p.what)}, competitor reference price, not an IT Junkys quote</small>` : '<span class="q">Quote required</span>';
+  };
+  const issueLabel = (s, i) => i === 'Other' && s.other ? `Other: ${s.other}` : i;
+
+  const setErr = (p, id, msg, field) => {
+    const e = p.querySelector('#' + id); if (e) e.textContent = msg || '';
+    if (field) field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  };
+
+  const validate = (p, n, quiet) => {
+    const k = p.dataset.k, f = FLOWS[k], fm = p.querySelector('form'), s = read(p), E = fm.elements;
+    let ok = true, first = null;
+    const chk = (cond, id, msg, field, focusEl) => { const good = setErr(p, id, cond ? '' : msg, field); if (!good) { ok = false; first = first || focusEl || field; } };
+    if (n === 1) {
+      if (f.types) chk(!!s.type, `${k}-type-err`, `Choose the type of ${f.noun}.`, null, fm.querySelector('input[name=type]'));
+      if (!f.types || s.type) {
+        if (s.brandRaw === 'Other') chk(!!s.brand, `${k}-brand-err`, 'Type the brand name.', E.brandText);
+        else chk(!!s.brandRaw, `${k}-brand-err`, 'Choose a brand.', E.brand);
+        E.brandText.setAttribute('aria-invalid', s.brandRaw === 'Other' && !s.brand ? 'true' : 'false');
+        if (f.modelRequired) {
+          const usingSel = !E.model.hidden && E.model.value !== '__other';
+          chk(!!s.model, `${k}-model-err`, usingSel ? 'Choose a model, or pick “My model isn’t listed”.' : 'Type the model name.', usingSel ? E.model : E.modelText);
+        }
+      }
+    }
+    if (n === 2) {
+      chk(s.issues.length > 0, `${k}-issue-err`, 'Choose at least one issue.', null, fm.querySelector('input[name=issue]'));
+      if (s.issues.includes('Other')) chk(!!s.other, `${k}-other-err`, 'Tell us briefly what the other problem is.', E.other);
+    }
+    if (n === 3) {
+      chk(!!s.name, `${k}-name-err`, 'Enter your name.', E.name);
+      chk(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email), `${k}-email-err`, s.email ? 'Enter a valid email address, like name@example.com.' : 'Enter your email address.', E.email);
+      const digits = s.phone.replace(/\D/g, '');
+      chk(/^[+\d\s()-]+$/.test(s.phone) && digits.length >= 10 && digits.length <= 15, `${k}-phone-err`, s.phone ? 'Enter a valid phone number, like 07700 900123.' : 'Enter your phone number.', E.phone);
+      chk(!!s.contact, `${k}-contact-err`, 'Choose how you’d like us to contact you.', null, fm.querySelector('input[name=contact]'));
+    }
+    if (!ok && first && !quiet) first.focus();
+    return ok;
+  };
+
+  const renderBreak = p => {
+    const s = read(p), n = s.issues.length;
+    p.querySelector('[data-count]').textContent = n ? `${n} issue${n > 1 ? 's' : ''} selected` : 'No issues selected yet';
+    p.querySelector('[data-break]').innerHTML = s.issues.map(i => `<li><span>${esc(issueLabel(s, i))}</span><span class="st">${statusHtml(s, i)}</span></li>`).join('');
+    p.querySelector('[data-refnote]').hidden = !s.issues.some(i => priceOf(s, i));
+    p.querySelector('[data-other]').hidden = !s.issues.includes('Other');
+  };
+
+  const device = s => [s.type, s.brand, s.model].filter(Boolean).join(' · ');
+  const renderReview = p => {
+    const s = read(p), f = FLOWS[s.k];
+    const row = (a, b) => b ? `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>` : '';
+    p.querySelector('[data-review]').innerHTML = `
+      <section><header><h4>${f.types ? 'Device or equipment' : 'Phone'}</h4><button type="button" class="edit" data-go="1">Edit<span class="sr"> device</span></button></header>
+        <dl>${row('Category', f.name)}${row('Type', s.type)}${row('Brand', s.brand)}${row('Model', s.model || 'Not given')}</dl></section>
+      <section><header><h4>What’s wrong (${s.issues.length})</h4><button type="button" class="edit" data-go="2">Edit<span class="sr"> issues</span></button></header>
+        <ul>${s.issues.map(i => `<li><span>${esc(issueLabel(s, i))}</span><span class="st">${statusHtml(s, i)}</span></li>`).join('')}</ul>
+        ${s.notes ? `<dl>${row('Notes', s.notes)}</dl>` : ''}</section>
+      <section><header><h4>Your details</h4><button type="button" class="edit" data-go="3">Edit<span class="sr"> contact details</span></button></header>
+        <dl>${row('Name', s.name)}${row('Email', s.email)}${row('Phone', s.phone)}${row('Contact by', s.contact)}</dl></section>`;
+  };
+
+  const summaryText = s => {
+    const f = FLOWS[s.k];
+    return [`IT Junkys repair request: ${f.name}`, `Device: ${device(s) || 'Not given'}`, 'Issues:',
+      ...s.issues.map(i => { const p = priceOf(s, i); return `- ${issueLabel(s, i)}: ${p ? `${p.amt} (${p.what}, competitor reference price, not an IT Junkys quote)` : 'Quote required'}`; }),
+      ...(s.notes ? [`Notes: ${s.notes}`] : []),
+      `Name: ${s.name}`, `Email: ${s.email}`, `Phone: ${s.phone}`, `Preferred contact: ${s.contact}`].join('\n');
+  };
+
+  const show = (p, n, focus = true) => {
+    p.dataset.step = n; p.dataset.max = Math.max(+p.dataset.max, n);
+    p.querySelectorAll('.rf-step').forEach(st => st.hidden = +st.dataset.s !== n);
+    p.querySelectorAll('.rf-stepper li').forEach((li, i) => {
+      const s = i + 1, b = li.querySelector('button');
+      li.dataset.state = s === n ? 'current' : s <= +p.dataset.max ? 'done' : 'todo';
+      s === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+      b.disabled = s > +p.dataset.max;
+    });
+    p.querySelector('[data-back]').hidden = n === 1;
+    p.querySelector('[data-next]').innerHTML = n === 4 ? 'Submit request <svg class="i"><use href="#i-arrow"/></svg>' : 'Continue <svg class="i"><use href="#i-arrow"/></svg>';
+    if (n === 2) renderBreak(p);
+    if (n === 4) renderReview(p);
+    live.textContent = `${FLOWS[p.dataset.k].name}: step ${n} of 4, ${STEPS[n - 1]}.`;
+    if (focus) p.querySelector(`.rf-step[data-s="${n}"] h3`).focus({preventScroll:true});
+    if (focus) { const top = p.getBoundingClientRect().top; if (top < 70 || top > innerHeight * .6) p.scrollIntoView({block:'start', behavior: reduce() ? 'auto' : 'smooth'}); }
+  };
+
+  const goTo = (p, n) => {
+    const cur = +p.dataset.step;
+    if (n > cur) for (let s = cur; s < n; s++) if (!validate(p, s, true)) { show(p, s); p.dataset.tried = s; validate(p, s); return; }
+    show(p, n);
+  };
+
+  /* Brand and model selects */
+  const fillBrands = p => {
+    const f = FLOWS[p.dataset.k], E = p.querySelector('form').elements, s = read(p);
+    const list = f.types ? f.brands(s.type) : f.brands();
+    const prev = E.brand.value;
+    E.brand.innerHTML = list ? opts(list, 'Select a brand') : opts([], 'Choose a type first');
+    E.brand.disabled = !list;
+    if (list && list.includes(prev)) E.brand.value = prev;
+    if (list && list.length === 1) E.brand.value = list[0];
+    syncBrand(p);
+  };
+  const syncBrand = p => {
+    const f = FLOWS[p.dataset.k], E = p.querySelector('form').elements, s = read(p);
+    E.brandText.hidden = E.brand.value !== 'Other';
+    const list = s.brandRaw && s.brandRaw !== 'Other' ? f.models(s.type, s.brandRaw) : null;
+    const prev = E.model.value;
+    if (list) {
+      E.model.innerHTML = opts(list, 'Select a model') + '<option value="__other">My model isn’t listed</option>';
+      if (list.includes(prev) || prev === '__other') E.model.value = prev;
+    }
+    E.model.hidden = !list;
+    syncModel(p);
+  };
+  const syncModel = p => {
+    const E = p.querySelector('form').elements;
+    E.modelText.hidden = !E.model.hidden && E.model.value !== '__other';
+    p.querySelector('[data-mlbl]').htmlFor = E.model.hidden ? E.modelText.id : E.model.id;
+  };
+
+  /* ---------- Wire up each panel ---------- */
+  document.querySelectorAll('.rf-panel').forEach(p => {
+    const fm = p.querySelector('form');
+    fillBrands(p);
+    fm.addEventListener('change', e => {
+      const n = e.target.name;
+      if (n === 'type') fillBrands(p);
+      if (n === 'brand') syncBrand(p);
+      if (n === 'model') syncModel(p);
+      if (['type','brand','brandText','model','modelText','issue','other'].includes(n)) renderBreak(p);
+      if (p.dataset.tried === p.dataset.step) validate(p, +p.dataset.step, true);
+      if (n === 'issue' && read(p).issues.length) live.textContent = `${read(p).issues.length} issue${read(p).issues.length > 1 ? 's' : ''} selected.`;
+    });
+    fm.addEventListener('input', e => { if (e.target.name === 'other') renderBreak(p); if (p.dataset.tried === p.dataset.step) validate(p, +p.dataset.step, true); });
+    fm.addEventListener('submit', e => {
+      e.preventDefault();
+      const n = +p.dataset.step;
+      if (!validate(p, n)) { p.dataset.tried = n; live.textContent = 'Please fix the highlighted fields.'; return; }
+      if (n < 4) return show(p, n + 1);
+      // Submit: front-end only, nothing is sent
+      for (let s = 1; s <= 3; s++) if (!validate(p, s)) return show(p, s);
+      const s = read(p), d = p.querySelector('[data-done]');
+      d.innerHTML = `<div class="tick"><svg class="i"><use href="#i-check"/></svg></div>
+        <h3 tabindex="-1">Thanks, ${esc(s.name.split(' ')[0])}. Your request is ready.</h3>
+        <p>Here’s a summary of your ${esc(FLOWS[s.k].noun)} and the ${s.issues.length} issue${s.issues.length > 1 ? 's' : ''} you selected.</p>
+        <p class="warn"><b>Your request hasn’t been sent yet.</b> Online booking isn’t connected on this website. To book in, call your nearest hub or message us, and share the summary below.</p>
+        <div class="tels">${HUBS.map(h => `<a href="tel:${h.tel}"><small>${esc(h.name)} Hub</small>${esc(h.show)}</a>`).join('')}</div>
+        <pre data-sum>${esc(summaryText(s))}</pre>
+        <div class="rf-actions"><button type="button" class="btn btn-o" data-copy>Copy summary</button><span class="grow"></span><button type="button" class="btn btn-p" data-new>Start a new request</button></div>`;
+      fm.hidden = true; p.querySelector('.rf-stepper').hidden = true; d.hidden = false;
+      live.textContent = 'Request summary ready. It has not been sent. Call your nearest hub to book.';
+      d.querySelector('h3').focus({preventScroll:true});
+      p.scrollIntoView({block:'start', behavior: reduce() ? 'auto' : 'smooth'});
+    });
+    p.addEventListener('click', e => {
+      const go = e.target.closest('[data-go]');
+      if (go && !go.disabled) return goTo(p, +go.dataset.go);
+      if (e.target.closest('[data-back]')) return show(p, +p.dataset.step - 1);
+      if (e.target.closest('[data-copy]')) {
+        const b = e.target.closest('[data-copy]'), txt = p.querySelector('[data-sum]').textContent;
+        const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy summary', 2000); };
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => {
+          const r = document.createRange(); r.selectNodeContents(p.querySelector('[data-sum]'));
+          const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selected, press Ctrl+C';
+        });
+        return;
+      }
+      if (e.target.closest('[data-new]')) {
+        fm.reset(); fillBrands(p); p.dataset.max = 1;
+        p.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+        p.querySelectorAll('.rf-err').forEach(x => x.textContent = '');
+        fm.hidden = false; p.querySelector('.rf-stepper').hidden = false; p.querySelector('[data-done]').hidden = true;
+        show(p, 1);
+      }
+    });
+    show(p, 1, false);
+  });
+
+  /* ---------- Tabs ---------- */
+  const selectTab = (k, focus) => {
+    tabs.querySelectorAll('.rf-tab').forEach(t => { const on = t.dataset.k === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    document.querySelectorAll('.rf-panel').forEach(p => p.hidden = p.dataset.k !== k);
+  };
+  tabs.addEventListener('click', e => { const t = e.target.closest('.rf-tab'); if (t) selectTab(t.dataset.k); });
+  tabs.addEventListener('keydown', e => {
+    const ks = Object.keys(FLOWS), i = ks.indexOf(tabs.querySelector('[aria-selected=true]').dataset.k);
+    const m = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key];
+    if (m) { e.preventDefault(); selectTab(ks[(i + m + ks.length) % ks.length], true); }
+    if (e.key === 'Home') { e.preventDefault(); selectTab(ks[0], true); }
+    if (e.key === 'End') { e.preventDefault(); selectTab(ks[ks.length - 1], true); }
+  });
+
+  /* Links like #repair-mobile open that flow; data-issue pre-ticks an issue */
+  const openFlow = (k, issue) => {
+    if (!FLOWS[k]) return;
+    selectTab(k);
+    const p = $('#rf-' + k);
+    if (issue) { const box = [...p.querySelectorAll('input[name=issue]')].find(i => i.value === issue); if (box) box.checked = true; renderBreak(p); }
+    $('#finder').scrollIntoView({behavior: reduce() ? 'auto' : 'smooth'});
+    setTimeout(() => p.querySelector(`.rf-step[data-s="${p.dataset.step}"] h3`)?.focus({preventScroll:true}), reduce() ? 0 : 500);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#repair-"], [data-cat]');
+    if (!a) return;
+    e.preventDefault();
+    const k = a.dataset.cat || a.getAttribute('href').slice(8);
+    openFlow(k, a.dataset.issue);
+    if (a.matches('a')) history.replaceState(null, '', a.getAttribute('href'));
+  });
+  if (/^#repair-/.test(location.hash)) openFlow(location.hash.slice(8));
+
+  /* ---------- Common requests ---------- */
+  const REQS = [
+    {cat:'mobile', title:'Phone repair & setup', text:'Broken screens, tired batteries and charging ports that have stopped working.', items:['Screen damage','Battery','Charging port']},
+    {cat:'laptop', title:'Laptop support', text:'Cracked screens, slow or misbehaving computers, and files you want back.', items:['Broken screen','Software or performance','Data recovery']},
+    {cat:'home', title:'Printer & Wi-Fi support', text:'Printers that won’t print and Wi-Fi that drops out where you need it.', items:['Printer setup or fault','Wi-Fi coverage','Router setup']}
+  ];
   $('#reqs').innerHTML = REQS.map(r => `
     <article class="rq">
-      <span class="tag">${esc(r.tag)}</span>
+      <span class="tag">${esc(FLOWS[r.cat].name)}</span>
       <h3>${esc(r.title)}</h3>
       <p>${esc(r.text)}</p>
-      <ul>${r.items.map(i => { const s = CATS[r.cat].services[i];
-        return `<li><button type="button" data-cat="${r.cat}" data-svc="${esc(s)}">${esc(s)}<svg class="i"><use href="#i-arrow"/></svg></button></li>`; }).join('')}</ul>
+      <ul>${r.items.map(s => `<li><button type="button" data-cat="${r.cat}" data-issue="${esc(s)}">${esc(s)}<svg class="i"><use href="#i-arrow"/></svg></button></li>`).join('')}</ul>
     </article>`).join('');
-  $('#reqs').addEventListener('click', e => {
-    const b = e.target.closest('button[data-cat]'); if (!b) return;
-    document.getElementById('finder').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    preselect(b.dataset.cat, b.dataset.svc);
-  });
 
   /* ---------- Header ---------- */
   const nav = $('#nav'), mb = $('#menuBtn'), hdr = document.querySelector('.hdr');
