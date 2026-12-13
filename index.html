@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Junkys | Technology Support &amp; IT Services</title>
+<meta name="claude:search" content="Homepage for IT Junkys, a technology support and IT services business. Visitors pick a category and a service in an interactive finder to see their next step, browse phone, laptop and home and office support, and read about business IT. Clean white and periwinkle blue design with a dark navy hero and rounded cards.">
+<meta name="description" content="IT Junkys helps with phone repairs, laptops, Wi-Fi, printers and office technology. Tell us what's wrong and we'll point you to the right next step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#3B5DFF; --blue-d:#2944E0; --blue-t:#EEF1FF;
+  --navy:#161D33; --ink:#0B0F19;
+  --slate:#64748B; --slate-l:#94A3B8; --line:#E2E8F0;
+  --white:#FFFFFF; --ice:#F8FAFC;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --shadow:0 1px 2px rgba(22,29,51,.04),0 12px 32px -12px rgba(22,29,51,.14);
+  --shadow-h:0 2px 4px rgba(22,29,51,.05),0 24px 48px -16px rgba(22,29,51,.22);
+  --head:"Nunito",ui-rounded,"Segoe UI Rounded",system-ui,sans-serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1200px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--navy);font:17px/1.6 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900}
+h3{font-size:21px;font-weight:800}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.sec{padding:clamp(64px,9vw,112px) 0}
+.ice{background:var(--ice)}
+.lede{color:var(--slate);font-size:18px;max-width:58ch;margin-top:14px}
+.sec-head{margin-bottom:clamp(32px,5vw,52px)}
+.sec-head.center{text-align:center}.sec-head.center .lede{margin-inline:auto}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* focus + skip */
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.dark :focus-visible,.foot :focus-visible{outline-color:#A9B8FF}
+.skip{position:absolute;left:16px;top:-60px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:100;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:800 16px/1 var(--head);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s,color .2s}
+.btn-p{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(59,93,255,.7)}
+.btn-p:hover{background:var(--blue-d);transform:translateY(-1px)}
+.btn-o{border-color:var(--line);color:var(--navy);background:#fff}
+.btn-o:hover{border-color:var(--navy)}
+.btn-w{background:#fff;color:var(--navy)}
+.btn-w:hover{background:var(--blue-t);transform:translateY(-1px)}
+.btn svg.i{width:20px;height:20px}
+.tlink{display:inline-flex;align-items:center;gap:8px;font:800 16px var(--head);text-decoration:none;color:var(--blue)}
+.tlink svg{width:18px;height:18px;transition:transform .2s}
+.tlink:hover svg{transform:translateX(3px)}
+
+/* wordmark */
+.wm{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
+.wm b{font:900 30px/0.9 var(--head);letter-spacing:-.025em;color:var(--navy);white-space:nowrap}
+.wm b span{color:var(--blue);margin-right:.18em}
+.wm small{font:600 12.5px/1 var(--body);color:var(--slate);margin-top:6px;letter-spacing:.005em}
+
+/* announcement */
+.ann{background:var(--ink);color:#CBD5E1;font-size:14px;text-align:center;padding:9px 16px}
+.ann a{color:#fff;font-weight:700;text-underline-offset:3px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:80px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{color:var(--navy);text-decoration:none;font:700 15.5px var(--body);padding:10px 14px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--ice);color:var(--blue)}
+.hdr .btn{min-height:46px;padding:0 22px;font-size:15px}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:980px){
+  .menu-btn{display:inline-flex}
+  .hdr .wrap>.btn{display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:12px clamp(18px,4vw,32px) 20px;box-shadow:0 20px 30px -20px rgba(22,29,51,.25);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:14px 12px;font-size:17px}
+  .nav .btn{margin-top:10px;color:#fff;justify-content:center}
+  .nav .btn:hover{color:#fff;background:var(--blue-d)}
+}
+@media(min-width:981px){.nav .btn{display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(59,93,255,.35),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(59,93,255,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,64px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,8vw,104px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#C7D2FE;font:700 14px var(--body);padding:7px 14px 7px 10px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(59,93,255,.3)}
+.hero h1{color:#fff;font-size:clamp(42px,5.4vw,68px);font-weight:900;letter-spacing:-.025em;margin:22px 0 20px;line-height:1}
+.hero h1 span{display:block}
+.hero p.copy{color:#CBD5E1;font-size:clamp(17px,1.6vw,19px);max-width:46ch}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
+.hero .tlink{color:#fff}
+.hero .tlink:hover{color:#C7D2FE}
+.hero-fig{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:5/4.4;background:linear-gradient(140deg,#24305A,#111833);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hero-fig img{width:100%;height:100%;object-fit:cover}
+.hero-fig .fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.18)}
+.hero-fig .fallback svg{width:38%;height:auto;stroke-width:1}
+.hero-fig figcaption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(11,15,25,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 16px;font-size:14.5px;color:#E2E8F0;line-height:1.4}
+.hero-fig figcaption span.ic{width:38px;height:38px;border-radius:12px;background:var(--blue);display:grid;place-items:center;flex:none;color:#fff}
+.hero-fig figcaption svg{width:20px;height:20px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-fig{aspect-ratio:4/3}}
+
+/* trust strip */
+.trust{border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;margin:0;padding:26px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.trust li{display:flex;align-items:center;gap:14px;font:800 16px/1.25 var(--head)}
+.trust li small{display:block;font:400 14px/1.4 var(--body);color:var(--slate);margin-top:3px}
+.trust .ic{width:46px;height:46px;border-radius:14px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;flex:none}
+@media(max-width:900px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.trust ul{grid-template-columns:1fr;gap:16px}}
+
+/* finder */
+.finder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;position:relative;padding-bottom:22px;color:var(--slate)}
+.steps li:last-child{padding-bottom:0}
+.steps li::after{content:"";position:absolute;left:19px;top:42px;bottom:2px;width:2px;background:var(--line);border-radius:2px}
+.steps li:last-child::after{display:none}
+.steps .dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font:900 16px var(--head);color:var(--slate-l);transition:all .25s}
+.steps b{display:block;font:800 17px/1.3 var(--head);color:var(--navy);margin-top:2px}
+.steps small{font-size:14.5px;line-height:1.4}
+.steps li[data-state=current] .dot{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 5px var(--blue-t)}
+.steps li[data-state=done] .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps li[data-state=done]::after{background:var(--blue)}
+.steps li[data-state=done] .dot .n{display:none}
+.steps .dot .ck{display:none;width:18px;height:18px;stroke-width:3}
+.steps li[data-state=done] .dot .ck{display:block}
+.steps .val{display:block;color:var(--blue);font-weight:700;font-size:14.5px}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,40px);box-shadow:var(--shadow)}
+.panel fieldset{border:0;margin:0;padding:0}
+.panel legend,.panel label.lbl{font:800 18px var(--head);color:var(--navy);padding:0;margin-bottom:14px;display:block}
+.panel legend span,.panel label.lbl span{color:var(--slate);font:600 14px var(--body);margin-left:6px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat{position:relative}
+.cat input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.cat label{display:flex;flex-direction:column;gap:12px;height:100%;padding:18px;border:2px solid var(--line);border-radius:var(--r-md);cursor:pointer;font:800 16px/1.25 var(--head);color:var(--navy);transition:border-color .2s,background .2s,box-shadow .2s}
+.cat .ic{width:44px;height:44px;border-radius:13px;background:var(--ice);color:var(--navy);display:grid;place-items:center;transition:all .2s}
+.cat label:hover{border-color:#BFCBFF}
+.cat input:checked+label{border-color:var(--blue);background:var(--blue-t);box-shadow:0 8px 20px -12px rgba(59,93,255,.6)}
+.cat input:checked+label .ic{background:var(--blue);color:#fff}
+.cat input:focus-visible+label{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:560px){.cats{grid-template-columns:1fr}.cat label{flex-direction:row;align-items:center;padding:14px 16px}}
+.field{margin-top:28px}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 48px 0 18px;border:2px solid var(--line);border-radius:var(--r-sm);font:600 16px var(--body);color:var(--navy);background:#fff;cursor:pointer;transition:border-color .2s}
+.sel select:hover:not(:disabled){border-color:#BFCBFF}
+.sel select:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t)}
+.sel select:disabled{background:var(--ice);color:var(--slate-l);cursor:not-allowed}
+.sel svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--slate)}
+.hint{font-size:14.5px;color:var(--slate);margin-top:10px}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.btn:disabled{background:#C7D0E0;box-shadow:none;cursor:not-allowed;transform:none}
+.status{font-size:14.5px;color:var(--slate)}
+.result{display:none;margin-top:28px;border-radius:var(--r-md);background:var(--navy);color:#E2E8F0;padding:clamp(20px,3vw,30px)}
+.result.show{display:block;animation:rise .35s ease-out}
+.result h3{color:#fff;font-size:22px;margin-bottom:14px}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px;font-size:15.5px}
+.result dt{color:var(--slate-l)}
+.result dd{margin:0;color:#fff;font-weight:700}
+.result p{color:#CBD5E1;font-size:16px;max-width:60ch}
+.result .row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
+.result .again{background:none;border:0;color:#C7D2FE;font:700 15px var(--body);cursor:pointer;padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.finder{grid-template-columns:1fr}.steps{display:none}}
+
+/* category cards */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.svc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.svc .top{padding:30px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.svc .big{width:64px;height:64px;border-radius:20px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.svc .big svg{width:30px;height:30px}
+.svc .body{padding:22px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.svc h3{font-size:24px}
+.svc p{color:var(--slate);font-size:16px}
+.svc ul{list-style:none;padding:0;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-size:14px;font-weight:600;color:var(--navy);background:var(--ice);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.svc .tlink{margin-top:auto;padding-top:8px}
+@media(max-width:960px){.cards3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cards3{grid-template-columns:1fr}}
+
+/* banners */
+.banners{display:grid;gap:20px;padding-bottom:clamp(64px,9vw,112px)}
+.band{position:relative;overflow:hidden;border-radius:var(--r-lg);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(20px,4vw,44px);padding:clamp(28px,4vw,44px) clamp(24px,4.5vw,56px);color:#fff;text-decoration:none}
+.band.biz{background:var(--blue)}
+.band.biz::after{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;border:56px solid rgba(255,255,255,.08);pointer-events:none}
+.band.rsp{background:var(--ink)}
+.band.rsp::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 120% at 100% 50%,rgba(59,93,255,.32),transparent 70%);pointer-events:none}
+.band>*{position:relative;z-index:1}
+.band .mark{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+.band.rsp .mark{background:rgba(59,93,255,.22);color:#A9B8FF}
+.band .mark svg{width:34px;height:34px}
+.band .kick{font:700 14px var(--body);color:rgba(255,255,255,.78);margin-bottom:6px}
+.band.rsp .kick{color:#94A3B8}
+.band h2{color:#fff;font-size:clamp(26px,3.2vw,36px)}
+.band p{color:rgba(255,255,255,.86);margin-top:10px;max-width:62ch;font-size:16.5px}
+.band.rsp p{color:#CBD5E1}
+.band .go{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:#fff;color:var(--navy);font:800 15.5px var(--head);white-space:nowrap;transition:transform .2s,background .2s}
+.band.rsp .go{background:var(--blue);color:#fff}
+.band:hover .go{transform:translateX(4px)}
+.band:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+@media(max-width:820px){.band{grid-template-columns:1fr}.band .mark{width:56px;height:56px;border-radius:18px}.band .go{justify-self:start}}
+
+/* business solutions */
+.biz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.bcard .ic{width:52px;height:52px;border-radius:16px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;margin-bottom:6px}
+.bcard p{color:var(--slate);font-size:16px}
+.bcard ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.bcard li{padding-left:20px;position:relative}
+.bcard li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.biz-cta{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;justify-content:space-between;background:var(--navy);border-radius:var(--r-lg);padding:26px clamp(22px,4vw,40px);color:#CBD5E1}
+.biz-cta b{display:block;color:#fff;font:800 21px var(--head);margin-bottom:4px}
+@media(max-width:900px){.biz-grid{grid-template-columns:1fr}}
+
+/* common requests */
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rq{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,box-shadow .2s}
+.rq:hover{border-color:#BFCBFF;box-shadow:var(--shadow)}
+.rq .tag{align-self:flex-start;font:700 13.5px var(--body);color:var(--blue);background:var(--blue-t);padding:5px 12px;border-radius:999px}
+.rq p{color:var(--slate);font-size:16px}
+.rq ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rq li{border-bottom:1px solid var(--line)}
+.rq li button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;font:600 15.5px var(--body);color:var(--navy);cursor:pointer;min-height:48px}
+.rq li button:hover{color:var(--blue)}
+.rq li button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.rq li button svg{width:18px;height:18px;color:var(--slate-l)}
+.rq li button:hover svg{color:var(--blue)}
+@media(max-width:960px){.req{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.req{grid-template-columns:1fr}}
+
+/* how it works */
+.how{background:var(--ink);color:#CBD5E1}
+.how h2{color:#fff}
+.how .lede{color:#94A3B8}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.flow li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:30px 28px}
+.flow .ic{width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:22px}
+.flow h3{color:#fff;font-size:22px;margin-bottom:10px}
+.flow p{font-size:16px;color:#94A3B8}
+.how .after{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.how .after .tlink{color:#fff}
+@media(max-width:860px){.flow{grid-template-columns:1fr}}
+
+/* hubs / contact */
+.hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hub{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:26px;display:flex;flex-direction:column;gap:6px}
+.hub h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.hub h3 svg{color:var(--blue);width:22px;height:22px}
+.hub address{font-style:normal;color:var(--slate);font-size:16px}
+.hub a.tel{margin-top:10px;display:inline-flex;align-items:center;gap:10px;font:800 18px var(--head);color:var(--navy);text-decoration:none;min-height:44px}
+.hub a.tel span{width:36px;height:36px;border-radius:12px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center}
+.hub a.tel svg{width:18px;height:18px}
+.hub a.tel:hover{color:var(--blue)}
+.open{margin-top:22px;color:var(--slate);font-size:15.5px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.open b{color:var(--navy)}
+.ph{display:inline-block;font-size:13.5px;background:#FFF7E6;color:#8A5A00;border:1px dashed #E8B04A;border-radius:8px;padding:2px 8px}
+@media(max-width:900px){.hubs{grid-template-columns:1fr}}
+
+/* footer */
+.foot{background:var(--ink);color:#94A3B8;padding-top:clamp(56px,7vw,80px)}
+.foot .wm b{color:#fff;font-size:34px}
+.foot .wm small{color:#94A3B8}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);padding-bottom:48px}
+.foot-cta{margin-top:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:22px}
+.foot-cta b{display:block;color:#fff;font:800 20px var(--head);margin-bottom:6px}
+.foot-cta p{font-size:15px;margin-bottom:16px}
+.foot details{border-bottom:1px solid rgba(255,255,255,.1)}
+.foot summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font:800 17px var(--head);color:#fff;padding:14px 0;min-height:48px}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary svg{width:20px;height:20px;transition:transform .25s;color:#94A3B8}
+.foot details[open] summary svg{transform:rotate(180deg)}
+.foot ul{list-style:none;margin:0;padding:0 0 18px;display:grid;gap:4px}
+.foot ul a{color:#CBD5E1;text-decoration:none;font-size:15.5px;display:inline-block;padding:5px 0}
+.foot ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-bot{border-top:1px solid rgba(255,255,255,.1);padding:22px 0 30px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:14px}
+.totop{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:800 15px var(--head);padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);transition:background .2s}
+.totop:hover{background:rgba(255,255,255,.08)}
+.totop svg{width:18px;height:18px}
+@media(min-width:861px){.foot details{border:0}.foot summary{pointer-events:none;padding-top:0}.foot summary svg{display:none}}
+@media(max-width:860px){.foot-top{grid-template-columns:1fr;gap:8px}.foot-top>div:first-child{margin-bottom:24px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Icon set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v6.5H7z"/><path d="M17.5 11h.01"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 10h8"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9a4.75 4.75 0 0 1-.5 9.5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+</svg>
+
+<div class="ann" role="note">Help with phones, laptops, Wi-Fi and office tech from our Littlehampton, Rustington and Worthing hubs. <a href="#finder">Find the right service</a></div>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a class="wm" href="#top" aria-label="IT Junkys home">
+      <b><span>IT</span>junkys</b>
+      <small>Technology Support &amp; IT Services</small>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#mobile">Mobile Phone</a>
+      <a href="#laptop">Laptop &amp; IT Gadgets</a>
+      <a href="#home-office">Home &amp; Office</a>
+      <a href="#how">How it works</a>
+      <a class="btn btn-p" href="#finder">Book a service</a>
+    </nav>
+    <a class="btn btn-p" href="#finder">Book a service</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg class="i"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>Technology Support &amp; IT Services</span>
+      <h1 id="hero-h"><span>Tech problems?</span><span>We’re on it.</span></h1>
+      <p class="copy">From cracked phone screens and slow laptops to patchy Wi-Fi and stubborn office printers, we help you get your technology working again, explained in plain English.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#finder">Get help with my tech <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="tlink" href="#services">Explore our services <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <div class="fallback" aria-hidden="true"><svg class="i"><use href="#i-tool"/></svg></div>
+      <img src="https://images.unsplash.com/photo-1576613109753-27804de2cba8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+           alt="A technician working on the open circuit board of a device with precision tools on a repair bench"
+           width="1400" height="1225" fetchpriority="high"
+           onerror="this.remove()">
+      <figcaption><span class="ic"><svg class="i"><use href="#i-tool"/></svg></span>Phones, laptops and everyday tech, looked at carefully by people who know them.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="trust" aria-label="Why people choose IT Junkys">
+  <div class="wrap">
+    <ul>
+      <li><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div>Clear support<small>No jargon, just what’s wrong and your options</small></div></li>
+      <li><span class="ic"><svg class="i"><use href="#i-tool"/></svg></span><div>Skilled technicians<small>Phones, computers, networks and office kit</small></div></li>
+      <li><span class="ic"><svg class="i"><use href="#i-smile"/></svg></span><div>Helpful service<small>Friendly help, whatever your tech confidence</small></div></li>
+      <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div>Three local hubs<small>Littlehampton, Rustington and Worthing</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec ice" id="finder" aria-labelledby="finder-h">
+  <div class="wrap finder">
+    <div>
+      <h2 id="finder-h">What can we help with?</h2>
+      <p class="lede">Answer two quick questions and we’ll show you the best next step for your device or setup.</p>
+      <ol class="steps" id="steps" aria-label="Progress">
+        <li data-step="1" data-state="current"><span class="dot"><span class="n">1</span><svg class="i ck"><use href="#i-check"/></svg></span><div><b>Choose a category</b><small class="val" data-val></small></div></li>
+        <li data-step="2" data-state="todo"><span class="dot"><span class="n">2</span><svg class="i ck"><use href="#i-check"/></svg></span><div><b>Choose a service</b><small class="val" data-val></small></div></li>
+        <li data-step="3" data-state="todo"><span class="dot"><span class="n">3</span><svg class="i ck"><use href="#i-check"/></svg></span><div><b>Get your next step</b><small>We’ll point you to the right person</small></div></li>
+      </ol>
+    </div>
+
+    <form class="panel" id="finderForm" novalidate>
+      <fieldset>
+        <legend>1. What needs help? <span>Choose one</span></legend>
+        <div class="cats" id="cats"></div>
+      </fieldset>
+
+      <div class="field">
+        <label class="lbl" for="service">2. What’s going on? <span id="svcHint">Choose a category first</span></label>
+        <div class="sel">
+          <select id="service" name="service" disabled aria-describedby="svcHint">
+            <option value="">Select a service</option>
+          </select>
+          <svg class="i"><use href="#i-chev"/></svg>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn btn-p" type="submit" id="go" disabled>Show my next step <svg class="i"><use href="#i-arrow"/></svg></button>
+        <p class="status" id="status" aria-live="polite" role="status">Step 1 of 3: choose a category.</p>
+      </div>
+
+      <div class="result" id="result" tabindex="-1" aria-labelledby="resH">
+        <h3 id="resH">Here’s your next step</h3>
+        <dl>
+          <dt>Category</dt><dd id="rCat"></dd>
+          <dt>Service</dt><dd id="rSvc"></dd>
+        </dl>
+        <p id="rTip"></p>
+        <div class="row">
+          <a class="btn btn-w" href="#contact">Contact IT Junkys <svg class="i"><use href="#i-arrow"/></svg></a>
+          <button class="again" type="button" id="again">Start again</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="svc-h">Three ways we can help</h2>
+      <p class="lede">Pick the area that fits and we’ll take you straight to the right options in the service finder.</p>
+    </div>
+    <div class="cards3">
+      <article class="svc" id="mobile">
+        <div class="top"><span class="big"><svg class="i"><use href="#i-phone"/></svg></span></div>
+        <div class="body">
+          <h3>Mobile Phone</h3>
+          <p>Screens, batteries, charging faults and setting up a new phone without losing what matters.</p>
+          <ul><li>Screen &amp; battery</li><li>Charging</li><li>Data transfer</li></ul>
+          <a class="tlink" href="#finder" data-pick="mobile">Find phone help <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc" id="laptop">
+        <div class="top"><span class="big"><svg class="i"><use href="#i-laptop"/></svg></span></div>
+        <div class="body">
+          <h3>Laptop &amp; IT Gadgets</h3>
+          <p>Troubleshooting, slow performance, upgrades and accessories, plus help backing up your files.</p>
+          <ul><li>Troubleshooting</li><li>Performance</li><li>Backup</li></ul>
+          <a class="tlink" href="#finder" data-pick="laptop">Find laptop help <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc" id="home-office">
+        <div class="top"><span class="big"><svg class="i"><use href="#i-wifi"/></svg></span></div>
+        <div class="body">
+          <h3>Home &amp; Office</h3>
+          <p>Printers, Wi-Fi and networks, office equipment and smart home devices that won’t connect.</p>
+          <ul><li>Printers</li><li>Wi-Fi</li><li>Smart home</li></ul>
+          <a class="tlink" href="#finder" data-pick="home">Find home &amp; office help <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wrap banners">
+  <a class="band biz" href="#business">
+    <span class="mark" aria-hidden="true"><svg class="i"><use href="#i-brief"/></svg></span>
+    <div>
+      <p class="kick">IT Junkys for business</p>
+      <h2>Business IT that keeps work moving.</h2>
+      <p>Managed IT services and ongoing technology support for your team, so your systems, network and devices are looked after while you get on with the work.</p>
+    </div>
+    <span class="go">See Business IT Solutions <svg class="i"><use href="#i-arrow"/></svg></span>
+  </a>
+  <a class="band rsp" href="https://www.reshapio.com/" target="_blank" rel="noopener noreferrer">
+    <span class="mark" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg></span>
+    <div>
+      <p class="kick">From our partner Reshapio</p>
+      <h2>Make room for better ways of working.</h2>
+      <p>Reshapio builds AI assistants and automation that help small businesses cut down repetitive work, while you stay in control of how your business runs.</p>
+    </div>
+    <span class="go">Visit Reshapio <svg class="i"><use href="#i-arrow"/></svg><span class="sr"> (opens in a new tab)</span></span>
+  </a>
+</div>
+
+<section class="sec ice" id="business" aria-labelledby="biz-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="biz-h">Business IT Solutions</h2>
+      <p class="lede">Ongoing support for small businesses and offices, from the everyday running of your IT to planning for when things go wrong.</p>
+    </div>
+    <div class="biz-grid">
+      <article class="bcard">
+        <span class="ic"><svg class="i"><use href="#i-server"/></svg></span>
+        <h3>Managed IT services</h3>
+        <p>Day-to-day care for your computers, users and software, with one team to call when something isn’t right.</p>
+        <ul><li>Device and user setup</li><li>Software updates and maintenance</li><li>Help for your staff</li></ul>
+      </article>
+      <article class="bcard">
+        <span class="ic"><svg class="i"><use href="#i-cloud"/></svg></span>
+        <h3>Network &amp; cloud support</h3>
+        <p>Reliable Wi-Fi and networking across your workspace, and help with the cloud tools your team uses.</p>
+        <ul><li>Office Wi-Fi and networking</li><li>Email and cloud accounts</li><li>Printers and shared devices</li></ul>
+      </article>
+      <article class="bcard">
+        <span class="ic"><svg class="i"><use href="#i-shield"/></svg></span>
+        <h3>Security &amp; continuity</h3>
+        <p>Sensible protection for your devices and data, and a plan for keeping work going if something fails.</p>
+        <ul><li>Backups and recovery planning</li><li>Device and account security</li><li>Practical advice for your team</li></ul>
+      </article>
+    </div>
+    <div class="biz-cta">
+      <div><b>Want to talk about your business IT?</b>Tell us how your team works and we’ll suggest where to start.</div>
+      <a class="btn btn-p" href="#contact">Contact IT Junkys <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="requests" aria-labelledby="req-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="req-h">Common support requests</h2>
+      <p class="lede">Some of the things people most often bring to us. Tap one to jump straight into the service finder.</p>
+    </div>
+    <div class="req" id="reqs"></div>
+  </div>
+</section>
+
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-h">How it works</h2>
+      <p class="lede">Simple from the first question to the moment your tech is working again.</p>
+    </div>
+    <ol class="flow">
+      <li><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><h3>Tell us what’s wrong</h3><p>Use the service finder, call your nearest hub or drop in. A rough description is fine.</p></li>
+      <li><span class="ic"><svg class="i"><use href="#i-tool"/></svg></span><h3>We take a proper look</h3><p>A technician checks the problem first, then explains what they found and your options.</p></li>
+      <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><h3>You decide, we sort it</h3><p>Once you’re happy with the plan, we get on with it and walk you through anything new.</p></li>
+    </ol>
+    <div class="after">
+      <a class="btn btn-p" href="#finder">Start with the service finder <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="tlink" href="#contact">Or find your nearest hub <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec ice" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="contact-h">Contact IT Junkys</h2>
+      <p class="lede">Call or visit the hub nearest you. Let us know the device and the problem, and we’ll take it from there.</p>
+    </div>
+    <div class="hubs">
+      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Littlehampton Hub</h3><address>54 High St, Littlehampton BN17 5EA</address><a class="tel" href="tel:+441903726000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 726000</a></div>
+      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Rustington Hub</h3><address>150 The Street, Rustington BN16 3DA</address><a class="tel" href="tel:+441903730150"><span><svg class="i"><use href="#i-call"/></svg></span>01903 730150</a></div>
+      <div class="hub"><h3><svg class="i"><use href="#i-pin"/></svg>Worthing Hub</h3><address>17 Goring Road, Worthing BN12</address><a class="tel" href="tel:+441903245000"><span><svg class="i"><use href="#i-call"/></svg></span>01903 245000</a></div>
+    </div>
+    <p class="open"><span><b>Open</b> Monday to Saturday</span><span class="ph">Placeholder: add opening hours, email and WhatsApp</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" aria-labelledby="foot-h">
+  <h2 class="sr" id="foot-h">Footer</h2>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="wm" href="#top" aria-label="IT Junkys, back to top"><b><span>IT</span>junkys</b><small>Technology Support &amp; IT Services</small></a>
+        <div class="foot-cta">
+          <b>Need a hand with your tech?</b>
+          <p>Tell us what’s going on and we’ll point you to the right help.</p>
+          <a class="btn btn-p" href="#finder">Use the service finder <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <details class="fgroup">
+        <summary>Services <svg class="i"><use href="#i-chev"/></svg></summary>
+        <ul>
+          <li><a href="#mobile">Mobile Phone</a></li>
+          <li><a href="#laptop">Laptop &amp; IT Gadgets</a></li>
+          <li><a href="#home-office">Home &amp; Office</a></li>
+          <li><a href="#business">Business IT Solutions</a></li>
+          <li><a href="https://www.reshapio.com/" target="_blank" rel="noopener noreferrer">AI &amp; automation by Reshapio<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </details>
+      <details class="fgroup">
+        <summary>Help &amp; Information <svg class="i"><use href="#i-chev"/></svg></summary>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#finder">Service finder</a></li>
+          <li><a href="#requests">Common support requests</a></li>
+          <li><a href="#contact">Our hubs &amp; contact</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr">2026</span> IT Junkys. Technology Support &amp; IT Services.</span>
+      <a class="totop" href="#top">Back to top <svg class="i"><use href="#i-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  /* ---------- Data ---------- */
+  const CATS = {
+    mobile: {
+      name: 'Mobile Phone', icon: 'i-phone',
+      services: ['Screen or battery repair','Charging or power issue','Phone setup or data transfer','Camera, sound or button issue','Something else'],
+      tip: 'Bring your phone into your nearest hub, or call ahead so we know what to expect. If you can, back up your photos and messages and remember your passcode, as we may need it to test the phone after the work.'
+    },
+    laptop: {
+      name: 'Laptop & IT Gadgets', icon: 'i-laptop',
+      services: ['Laptop or computer troubleshooting','Software or performance help','Setup, upgrade or accessory help','Data backup or recovery','Something else'],
+      tip: 'Get in touch and tell us the make and model, plus what happens when the problem appears. Bring the charger with you if you visit, and let us know if there are files you can’t lose.'
+    },
+    home: {
+      name: 'Home & Office', icon: 'i-office',
+      services: ['Printer setup or troubleshooting','Wi-Fi or network problem','Office equipment setup','Smart home or device connection','Something else'],
+      tip: 'Call your nearest hub to talk it through. Note the make and model of the equipment and your internet provider, so our technician can work out the best way to help.'
+    }
+  };
+  const REQS = [
+    {tag:'Mobile Phone', title:'Phone repair & setup', text:'Broken screens, tired batteries and new phones that need setting up.', cat:'mobile', items:[0,1,2]},
+    {tag:'Laptop & IT Gadgets', title:'Laptop support', text:'Slow, noisy or misbehaving computers, and files you want kept safe.', cat:'laptop', items:[0,1,3]},
+    {tag:'Home & Office', title:'Printer & Wi-Fi support', text:'Printers that won’t print and Wi-Fi that drops out where you need it.', cat:'home', items:[0,1,3]}
+  ];
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- Finder ---------- */
+  const form = $('#finderForm'), sel = $('#service'), go = $('#go'), status = $('#status'),
+        result = $('#result'), hint = $('#svcHint'), steps = [...document.querySelectorAll('#steps li')];
+
+  $('#cats').innerHTML = Object.entries(CATS).map(([k,c]) =>
+    `<div class="cat"><input type="radio" name="cat" id="cat-${k}" value="${k}"><label for="cat-${k}"><span class="ic"><svg class="i"><use href="#${c.icon}"/></svg></span>${esc(c.name)}</label></div>`
+  ).join('');
+
+  const setStep = (n, vals = []) => steps.forEach((li, i) => {
+    li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
+    const v = li.querySelector('[data-val]'); if (v) v.textContent = vals[i] || '';
+  });
+
+  const chooseCat = (key, announce = true) => {
+    const c = CATS[key]; if (!c) return;
+    sel.innerHTML = '<option value="">Select a service</option>' + c.services.map(s => `<option>${esc(s)}</option>`).join('');
+    sel.disabled = false; go.disabled = true;
+    hint.textContent = 'Options for ' + c.name;
+    result.classList.remove('show');
+    setStep(2, [c.name]);
+    if (announce) status.textContent = `${c.name} selected. Step 2 of 3: choose a service.`;
+  };
+
+  form.addEventListener('change', e => {
+    if (e.target.name === 'cat') chooseCat(e.target.value);
+    if (e.target === sel) {
+      const c = CATS[form.cat.value];
+      if (sel.value) {
+        go.disabled = false; setStep(3, [c.name, sel.value]);
+        status.textContent = `${sel.value} selected. Step 3 of 3: press “Show my next step”.`;
+      } else {
+        go.disabled = true; setStep(2, [c.name]);
+        status.textContent = 'Step 2 of 3: choose a service.';
+      }
+      result.classList.remove('show');
+    }
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const c = CATS[form.cat.value];
+    if (!c) { status.textContent = 'Please choose a category first.'; return; }
+    if (!sel.value) { status.textContent = 'Please choose a service.'; sel.focus(); return; }
+    $('#rCat').textContent = c.name;
+    $('#rSvc').textContent = sel.value;
+    $('#rTip').textContent = sel.value === 'Something else'
+      ? 'No problem. Contact your nearest hub and describe what’s happening in your own words, and we’ll tell you how we can help.'
+      : c.tip;
+    result.classList.add('show');
+    steps.forEach(li => li.dataset.state = 'done');
+    status.textContent = `Your next step for ${sel.value} is shown below.`;
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+
+  $('#again').addEventListener('click', () => {
+    form.reset(); sel.innerHTML = '<option value="">Select a service</option>';
+    sel.disabled = true; go.disabled = true; hint.textContent = 'Choose a category first';
+    result.classList.remove('show'); setStep(1);
+    status.textContent = 'Finder reset. Step 1 of 3: choose a category.';
+    document.querySelector('#cat-mobile').focus();
+  });
+
+  /* Preselect from cards and request lists */
+  const preselect = (key, service) => {
+    const r = document.getElementById('cat-' + key); if (!r) return;
+    r.checked = true; chooseCat(key, false);
+    if (service) { sel.value = service; sel.dispatchEvent(new Event('change', {bubbles:true})); }
+    else status.textContent = `${CATS[key].name} selected. Step 2 of 3: choose a service.`;
+    setTimeout(() => (service ? go : sel).focus({preventScroll:true}), 450);
+  };
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => preselect(a.dataset.pick)));
+
+  $('#reqs').innerHTML = REQS.map(r => `
+    <article class="rq">
+      <span class="tag">${esc(r.tag)}</span>
+      <h3>${esc(r.title)}</h3>
+      <p>${esc(r.text)}</p>
+      <ul>${r.items.map(i => { const s = CATS[r.cat].services[i];
+        return `<li><button type="button" data-cat="${r.cat}" data-svc="${esc(s)}">${esc(s)}<svg class="i"><use href="#i-arrow"/></svg></button></li>`; }).join('')}</ul>
+    </article>`).join('');
+  $('#reqs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cat]'); if (!b) return;
+    document.getElementById('finder').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    preselect(b.dataset.cat, b.dataset.svc);
+  });
+
+  /* ---------- Header ---------- */
+  const nav = $('#nav'), mb = $('#menuBtn'), hdr = document.querySelector('.hdr');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    mb.setAttribute('aria-expanded', open);
+    mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mb.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+  };
+  mb.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- Footer groups: open on desktop, collapsible on mobile ---------- */
+  const mq = matchMedia('(min-width: 861px)');
+  const syncFoot = () => document.querySelectorAll('.fgroup').forEach(d => d.open = mq.matches);
+  mq.addEventListener('change', syncFoot); syncFoot();
+  document.querySelectorAll('.fgroup summary').forEach(s => s.addEventListener('click', e => { if (mq.matches) e.preventDefault(); }));
+
+  $('#yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
