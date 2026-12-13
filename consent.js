@@ -82,5 +82,18 @@
     });
   }
   window.ITJ_ANALYTICS_ID = GA_ID;
+  // Analytics events: only recorded once the visitor has accepted analytics cookies.
+  window.itjTrack = function (name, params) {
+    if (loaded && window.gtag) gtag('event', name, params || {});
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var where = a.closest('.mbar') ? 'mobile_bar' : a.closest('.hub') ? 'contact_hub' : a.closest('footer') ? 'footer' : 'page';
+    if (/^tel:/i.test(h)) window.itjTrack('click_call', { phone_number: h.slice(4), link_location: where });
+    else if (/wa\.me\//i.test(h)) window.itjTrack('click_whatsapp', { link_location: where });
+    else if (/^mailto:/i.test(h)) window.itjTrack('click_email', { link_location: where });
+  }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
