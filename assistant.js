@@ -25,7 +25,7 @@
     finder: { href: H + '#finder', label: 'Start a repair request' },
     business: { href: H + '#business-enquiry', label: 'Business enquiry form' },
     contact: { href: H + '#contact', label: 'Our hubs' },
-    careers: { href: H + '#careers', label: 'See current jobs' },
+    careers: { href: '/careers', label: 'See current jobs' },
     privacy: { href: '/privacy', label: 'Privacy notice' },
     device: { href: '/privacy#your-device', label: 'How we handle your device data' },
     cookies: { href: '/cookies', label: 'Cookie policy' },
