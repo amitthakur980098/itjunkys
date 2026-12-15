@@ -489,6 +489,43 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* action-first hero (Dec 15) */
+.ann{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;padding:8px 16px;font-size:14px}
+.ann a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}.ann a:hover{text-decoration:underline}
+.ann svg.i{width:16px;height:16px;color:#A9B8FF}
+.ann-o{display:inline-flex;align-items:center;gap:8px}.ann-o i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.ann-s{background:#3B5DFF;color:#fff;font-weight:800;border-radius:999px;padding:3px 10px;font-size:13px}
+.btn-lg{min-height:56px;padding:0 26px;font-size:17px}
+.hero .ctas{gap:14px}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.hero-pts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;color:#CBD5E1;font-size:15.5px;font-weight:600}
+.hero-pts li{display:flex;align-items:center;gap:8px}.hero-pts svg.i{width:18px;height:18px;color:#7C93FF;stroke-width:2.6}
+.hero-act{background:#fff;color:var(--navy);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.hero-act h2{font:900 clamp(24px,2.4vw,30px)/1.1 var(--head);margin:0;letter-spacing:-.01em}
+.act-sub{color:var(--slate);margin:6px 0 18px;font-size:15.5px}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--line);border-radius:18px;text-decoration:none;color:var(--navy);transition:border-color .2s,background .2s,transform .2s}
+.act:hover{border-color:var(--blue);background:#F5F7FF;transform:translateY(-1px)}
+.act-ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--blue-t,#E9EEFF);color:var(--blue);display:grid;place-items:center}
+.act-ic svg.i{width:24px;height:24px}
+.act-t{flex:1;min-width:0}.act-t b{display:block;font:800 16.5px/1.2 var(--head)}.act-t small{display:block;color:var(--slate);font-size:13.5px;margin-top:2px}
+.act-go{width:18px!important;height:18px!important;color:var(--slate-l)}.act:hover .act-go{color:var(--blue)}
+.act-or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:var(--slate);font-size:14px;font-weight:700}
+.act-or::before,.act-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.act-talk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act-talk .btn{min-height:50px;padding:0 10px;font-size:15.5px;gap:8px}
+.act-call{background:var(--blue);color:#fff}.act-call:hover{background:var(--blue-d)}
+.act-wa{background:#25D366;color:#0B2E17}.act-wa:hover{filter:brightness(1.05)}
+.act-hub{border-color:var(--line);color:var(--navy);background:#fff}.act-hub:hover{border-color:var(--navy)}
+.hero .wrap.act-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}
+.act-talk .btn{white-space:nowrap}
+@media(max-width:860px){.hero .wrap.act-wrap{grid-template-columns:1fr}.hero .eyebrow,.hero p.copy,.hero-pts{display:none}.hero h1{margin:0 0 4px}.hero h1 small{margin-top:12px}}
+@media(max-width:720px){.ann a[href^="https://wa.me"]{display:none}}
+@media(max-width:1120px) and (min-width:861px){.act-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.hero .wrap{padding-top:32px;padding-bottom:40px;gap:26px}.hero .ctas{display:none}.hero-pts{margin-top:18px}}
+@media(max-width:720px){.ann{gap:4px 14px;font-size:13px}.ann .ann-o{flex-basis:100%;justify-content:center}.act-talk{grid-template-columns:1fr 1fr}.act-hub{grid-column:1/-1}}
+@media(max-width:420px){.act-grid{grid-template-columns:1fr}.act{padding:12px}}
 </style>
 </head>
 <body>
@@ -519,7 +556,7 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
   <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
 </svg>
 
-<div class="ann" role="note">Help with phones, laptops, Wi-Fi and office tech from our Littlehampton, Rustington and Worthing hubs. <a href="#finder">Start a repair request</a></div>
+<div class="ann" role="note"><span class="ann-o"><i></i>Open Monday to Saturday, 9am to 8pm</span><a href="tel:+441903726000"><svg class="i"><use href="#i-call"/></svg>Call 01903 726000</a><a href="https://wa.me/447908470392" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2.5-2.5l.8-.8-.9-1.9z"/></svg>WhatsApp us</a><span class="ann-s">Seniors save 10%</span></div>
 
 <header class="hdr" id="top">
   <div class="wrap">
@@ -545,52 +582,37 @@ dialog.apply::backdrop{background:rgba(11,15,25,.6)}
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-h">
-  <div class="wrap">
+  <div class="wrap act-wrap">
     <div>
       <span class="eyebrow"><i></i>Technology Support &amp; IT Services</span>
       <h1 id="hero-h"><span>Tech problems?</span><span>We’re on it.</span><small>Phone, laptop and IT repairs in Littlehampton, Rustington and Worthing</small></h1>
-      <p class="copy">From cracked phone screens and slow laptops to patchy Wi-Fi and stubborn office printers, we help you get your technology working again, explained in plain English.</p>
+      <p class="copy">Cracked screen, slow laptop, Wi-Fi playing up? Tell us what’s wrong and a local technician will check it and explain your options in plain English.</p>
       <div class="ctas">
-        <a class="btn btn-p" href="#finder">Get help with my tech <svg class="i"><use href="#i-arrow"/></svg></a>
-        <a class="tlink" href="#services">Explore our services <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-p btn-lg" href="#finder">Start a repair request <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="tel:+441903726000"><svg class="i"><use href="#i-call"/></svg>Call 01903 726000</a>
+      </div>
+      <ul class="hero-pts">
+        <li><svg class="i"><use href="#i-check"/></svg>Walk in to any of our 3 hubs</li>
+        <li><svg class="i"><use href="#i-check"/></svg>We check it first, you decide</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Seniors save 10%</li>
+      </ul>
+    </div>
+    <div class="hero-act" role="region" aria-labelledby="act-h">
+      <h2 id="act-h">What needs fixing?</h2>
+      <p class="act-sub">Tap one to start. Four quick steps, no account needed.</p>
+      <div class="act-grid">
+        <a class="act" href="#repair-mobile"><span class="act-ic"><svg class="i"><use href="#i-phone"/></svg></span><span class="act-t"><b>Phone</b><small>Screen, battery, charging</small></span><svg class="i act-go"><use href="#i-arrow"/></svg></a>
+        <a class="act" href="#repair-laptop"><span class="act-ic"><svg class="i"><use href="#i-laptop"/></svg></span><span class="act-t"><b>Laptop &amp; gadgets</b><small>Screen, slow, files</small></span><svg class="i act-go"><use href="#i-arrow"/></svg></a>
+        <a class="act" href="#repair-home"><span class="act-ic"><svg class="i"><use href="#i-wifi"/></svg></span><span class="act-t"><b>Home &amp; office</b><small>Printer, Wi-Fi, smart home</small></span><svg class="i act-go"><use href="#i-arrow"/></svg></a>
+        <a class="act" href="#business-enquiry"><span class="act-ic"><svg class="i"><use href="#i-brief"/></svg></span><span class="act-t"><b>Business IT</b><small>Support for your team</small></span><svg class="i act-go"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="act-or"><span>or talk to a person</span></div>
+      <div class="act-talk">
+        <a class="btn act-call" href="tel:+441903726000"><svg class="i"><use href="#i-call"/></svg>Call us</a>
+        <a class="btn act-wa" href="https://wa.me/447908470392" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2.5-2.5l.8-.8-.9-1.9z"/></svg>WhatsApp</a>
+        <a class="btn act-hub" href="#contact"><svg class="i"><use href="#i-pin"/></svg>Find a hub</a>
       </div>
     </div>
-    <figure class="hero-fig" role="img" aria-label="Animated illustration of how ITjunkys helps: a customer’s cracked phone screen becomes a repair request at a local hub, a technician repairs and tests it, and it’s ready to collect.">
-      <svg class="net" viewBox="0 0 500 440" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="dotg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#A9B8FF"/><stop offset="1" stop-color="#3B5DFF" stop-opacity="0"/></radialGradient>
-        </defs>
-        <polygon points="130,100 236,215 130,310" fill="#3B5DFF" fill-opacity=".09"/>
-        <path id="pAB" d="M130 100 L236 215" stroke="#3B5DFF" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
-        <path id="pBC" d="M300 278 L130 310" stroke="#3B5DFF" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
-        <path id="pAC" d="M90 100 L90 310" stroke="#64748B" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
-        <path id="pBP" d="M400 278 L380 356" stroke="#94A3B8" stroke-opacity=".5" stroke-width="1" fill="none"/>
-        <path id="pCP" d="M240 375 L286 375" stroke="#94A3B8" stroke-opacity=".5" stroke-width="1" fill="none"/>
-        <g class="dots">
-          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin="0s"><mpath href="#pAB"/></animateMotion></circle>
-          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin="1.5s"><mpath href="#pAB"/></animateMotion></circle>
-          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin=".75s"><mpath href="#pBC"/></animateMotion></circle>
-          <circle r="6" fill="url(#dotg)"><animateMotion dur="3s" repeatCount="indefinite" begin="2.25s"><mpath href="#pBC"/></animateMotion></circle>
-          <circle r="4" fill="url(#dotg)"><animateMotion dur="4.5s" repeatCount="indefinite" begin="0s"><mpath href="#pAC"/></animateMotion></circle>
-          <circle r="4" fill="url(#dotg)"><animateMotion dur="2.5s" repeatCount="indefinite" begin="1s"><mpath href="#pBP"/></animateMotion></circle>
-        </g>
-      </svg>
-      <div class="mv a" aria-hidden="true">
-        <p class="lb"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Customer · Phone</p>
-        <p class="msg">My screen’s cracked. Can you help?</p>
-      </div>
-      <div class="mv b" aria-hidden="true">
-        <p class="lb"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/></svg>Repair request</p>
-        <p class="msg">iPhone · Screen damage</p>
-        <p class="row"><span>Booked in</span><span>Littlehampton hub</span></p>
-      </div>
-      <div class="mv c" aria-hidden="true">
-        <p class="lb"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Technician</p>
-        <b>Repaired and tested</b>
-        <span class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ready to collect</span>
-      </div>
-      <div class="mv p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Real people, local hubs</div>
-    </figure>
   </div>
 </section>
 
